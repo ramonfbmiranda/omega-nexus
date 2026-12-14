@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 e 02 aprovadas; etapa 03 (storyboard) entregue e **aguardando aprovação**. Nada foi implementado e o `omega-site` não foi alterado.
+**Estado atual:** etapas 01 a 03 aprovadas; etapa 04 (arquitetura e laboratório) entregue e **aguardando aprovação**. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
 
 ## Etapas
 
@@ -9,8 +9,8 @@
 |---|---|---|---|
 | 01 | Direção criativa | **Aprovada:** D2 · Abertura (2026-12-14) | `creative-direction.md` |
 | 02 | Geometria e identidade em movimento | **Aprovada** (2026-12-14) | `motion-language.md`, `vetor-provisorio/`, `ferramentas/` |
-| 03 | Storyboard e timeline | Entregue; aguardando aprovação (recomendação: compacta, 3,3 s) | `storyboard.md`, `capturas/03-*` |
-| 04 | Arquitetura e laboratório de motion | Não iniciada (stack conhecida: React 19 + Vite 8 + Tailwind 4 + React Router 8, com pré-renderização) | `architecture.md` |
+| 03 | Storyboard e timeline | **Aprovada:** compacta (3,3 s) como ponto de partida (2026-12-14) | `storyboard.md`, `capturas/03-*` |
+| 04 | Arquitetura e laboratório de motion | Entregue; aguardando aprovação | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
 | 05 | Formação e revelação do logotipo | Não iniciada | — |
 | 06 | Composições, padrões e transformações | Não iniciada | — |
 | 07 | Tipografia, ritmo e timeline final | Não iniciada | — |
@@ -20,21 +20,56 @@
 
 ## Onde está cada coisa
 
-- **Site:** repositório `ramonfbmiranda/omega-site`, pasta `frontend/`. A implementação (etapa 04 em diante) acontece lá.
+- **Site:** repositório `ramonfbmiranda/omega-site` (privado), pasta `frontend/`. A implementação acontece lá, no branch `claude/charming-turing-ex4qfg`: motor e palco em `src/intro/`, laboratório em `/intro-lab` (só no desenvolvimento e no build de laboratório).
 - **Marca:** `omega-site/marca/`, só em PNG. Os originais sobre fundo azul estão em `marca/originais/`.
 - **Documentação da intro:** `omega-nexus/docs/brand-intro/` (este repositório).
 - **Referência da Atlas:** só local, em `docs/brand-intro/reference/` (ignorada pelo git, porque o repositório é público).
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 03** (`storyboard.md` §9): as cenas C0–C6, o foco da pupila em E2, as frentes de revelação a 46,6° e 31,4°, a compacta como ponto de partida e as premissas de movimento reduzido, pular e falha.
+1. **Aprovação da etapa 04** (`architecture.md`): motor próprio sem GSAP, estrutura em `src/intro/`, laboratório em `/intro-lab` e a proteção contra exposição em produção.
 2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos).
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
-5. **Local da documentação:** decidir na etapa 04 se `docs/brand-intro/` vai para o `omega-site`, junto do código.
-6. **Autorização para alterar o `omega-site`:** a etapa 04 cria o laboratório lá (rota isolada, sem tocar na home).
+5. **Local da documentação:** a sugestão é manter `docs/brand-intro/` aqui enquanto a intro estiver no laboratório; o código do site aponta para cá.
+6. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular antes da etapa 05 ajuda a medir o risco 2 do storyboard (desempenho da abertura).
+7. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
 
 ## Registro
+
+### 2026-12-14 · Etapa 04 — arquitetura e laboratório de motion
+
+- **Decisões recebidas:** etapa 03 aprovada ("prossegue conforme recomendação"): storyboard, compacta (3,3 s) como ponto de partida e autorização para criar o laboratório no `omega-site`, numa rota separada.
+- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+  - Motor próprio, sem GSAP. GSAP 3.15.1 foi conferido (licença gratuita, Flip e CustomEase no pacote; ~42 KB com gzip), mas o movimento já é uma função pura do tempo. Como `estado(t)`, ele é determinístico, testável no Node e cabe em ~8 KB com gzip, com o vetor da marca.
+  - O papel do Flip fica com a câmera: o pouso mede o logo real do cabeçalho e calcula o pivô.
+  - SVG com `clipPath` (mais barato que `mask`) para a varredura, a frente do nome e o brilho.
+  - Separação: ativos (`marca.js`), cenas e tempos (`cenas.js`), motor puro (`motor.js`), desenho (`desenho.js`), relógio (`relogio.js`) e palco (`PalcoIntro.jsx`).
+  - Laboratório em `/intro-lab`, só no `npm run dev` e no build de laboratório (`--mode lab`). O CSS da intro fica fora do Tailwind, para o build do site não mudar.
+  - O botão "Pular introdução" ganhou fundo azul (sumia sobre o branco do olho no celular).
+- **Arquivos no `omega-site`** (branch `claude/charming-turing-ex4qfg`, commit `101d367`):
+  - novos: `frontend/src/intro/` (`marca.js`, `cenas.js`, `motor.js`, `desenho.js`, `relogio.js`, `PalcoIntro.jsx`, `intro.css`, `lab.css`, `motor.test.js`), `frontend/src/paginas/IntroLab.jsx`, `frontend/scripts/intro-lab.mjs`;
+  - alterados: `frontend/src/App.jsx` (rota condicional), `frontend/src/index.css` (`@source not`), `frontend/package.json` (scripts `lab`, `lab:build`, `lab:preview`, `lab:testar`), `.gitignore` (`dist-lab/`).
+- **Arquivos neste repositório:**
+  - `docs/brand-intro/architecture.md` (novo);
+  - `docs/brand-intro/ferramentas/exportar_marca.cjs` e `capturar_lab_04.cjs` (novos);
+  - `docs/brand-intro/capturas/04-lab-quadros-desktop.webp`, `04-lab-quadros-celular.webp`, `04-lab-painel.webp`, `04-lab-compacta-desktop.mp4`, `04-lab-compacta-celular.mp4` (novos);
+  - `docs/brand-intro/storyboard.md` (status: aprovado) e `progress.md`.
+- **Validação:**
+  - `npm test`: 57 testes passam (36 novos). Escalas, pivôs, cobertura da abertura e picos de velocidade (15,1% / 16,9% / 10,7% / 12,0%) iguais aos do storyboard.
+  - `npm run lab:testar` (Chromium, 1440×900 e 390×844): todos os testes passam, rodado várias vezes:
+    - quadros-chave determinísticos;
+    - reprodução no tempo;
+    - pausa, velocidade, cenas, pular pelo botão e pelo Esc;
+    - fim com a rolagem de volta e limpeza ao sair;
+    - movimento reduzido e tela baixa sem o olho do hero.
+  - Custo por quadro: 0,05–0,15 ms, com a CPU normal e 4× mais lenta.
+  - Build do site comparado com o da `main`: HTML e CSS idênticos; JS com 3 bytes a mais (`!1` na lista de rotas, ignorado pelo React). O build de laboratório roda servido pelo `lab:preview`.
+- **Limitações:**
+  - Testado só no Chromium sem tela, com emulação de celular. Faltam Safari, Firefox e um celular real.
+  - A home continua animando por baixo do palco.
+  - Acessibilidade da página por baixo, uma vez por sessão e flag de ativação ficam para a etapa 08.
+- **Próximo passo:** com a etapa 04 aprovada, a etapa 05 (formação e revelação do logotipo), no laboratório.
 
 ### 2026-12-14 · Etapa 03 — storyboard e timeline
 
@@ -122,4 +157,9 @@
 
 ## Rollback
 
-Até aqui, apenas documentação, ferramentas, o vetor provisório e os animáticos de esboço foram adicionados em `docs/brand-intro/`, além do `.gitignore` deste repositório. Para desfazer, basta reverter os commits das etapas 01 a 03; para descartar só o vetor, apague `vetor-provisorio/` (nada fora da documentação depende dele). O `omega-site` não foi tocado.
+- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 04.
+- **No `omega-site`:**
+  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, num commit;
+  - para desfazer, basta não juntar o branch ou apagá-lo;
+  - a `main` e o site publicado não foram tocados.
+- **`marca.js`:** é gerado a partir de `vetor-provisorio/` por `ferramentas/exportar_marca.cjs`. Trocar o vetor é rodar o exportador de novo.

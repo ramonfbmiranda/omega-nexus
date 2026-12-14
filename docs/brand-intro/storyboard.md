@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 03 · Storyboard e timeline
 
-**Status:** proposta, aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovado em 2026-12-14 (versão compacta como ponto de partida) · **Data:** 2026-12-14
 **Escopo desta etapa:** narrativa, cenas, tempos, versões compacta e expressiva, desktop, celular, movimento reduzido e critérios de aprovação. Nada foi integrado à home e o `omega-site` não foi alterado.
 
 **Decisões recebidas ao aprovar a etapa 02** (resposta "prossegue", em 2026-12-14):
