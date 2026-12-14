@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 06 · Composições
 
-**Status:** entregue, aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovado em 2026-12-14 ("prossiga seguindo recomendações"), com a escala E3 pela área da tela · **Data:** 2026-12-14
 
 **Escopo desta etapa:**
 - o desenvolvimento visual das cenas aprovadas, do corte ao clímax (C1 a C4), testado em 11 telas, de 2560×1080 a 360×780;
@@ -15,7 +15,7 @@
 
 **Onde está o código:** repositório `ramonfbmiranda/omega-site`, branch `claude/charming-turing-ex4qfg`, commit `e66538b` (sobre o `2500808` da etapa 05). Nada foi para a `main` nem foi publicado.
 
-**Uma decisão para aprovar:** a escala E3, que define a composição de abertura, passa a ser calculada pela **área da tela**, e não só pela largura (§3). Nas duas telas de referência do storyboard, a diferença fica em ~1%. A regra antiga continua no laboratório, para comparar: `/intro-lab?e3=largura`.
+**Decisão aprovada:** a escala E3, que define a composição de abertura, passa a ser calculada pela **área da tela**, e não só pela largura (§3). Nas duas telas de referência do storyboard, a diferença fica em ~1%. A regra antiga continua no laboratório, para comparar: `/intro-lab?e3=largura`.
 
 **Figuras desta etapa:**
 - `capturas/06-composicoes.webp`: os quadros Q1, Q2, Q3, Q4 e Q7 nas 11 telas, com a regra nova;
@@ -61,7 +61,7 @@ Não há corte de montagem: do Q2 ao Q4 são as mesmas formas se afastando.
 | **Q4** · o olho em E2 | O olho sozinho e inteiro, com espaço negativo em volta. | 13–22% |
 | **Q7** · clímax em E1 | O lockup [olho]MEGA TECH no centro; o azul ocupa 95–99% da tela. | 1–5% |
 
-## 3. Escala E3: da largura para a área (decisão para aprovar)
+## 3. Escala E3: da largura para a área (decisão aprovada)
 
 **O problema.** No storyboard, o tamanho do olho em E3 dependia só da largura da tela: 3,2 W, ou 6,1 W abaixo de 640 px. A regra foi calibrada em duas telas, 1440×900 e 390×844. Na matriz de 11 telas, o trecho da marca visto em E3 (a "janela") variou 3,2× de área, de 2.433 a 7.689 unidades². Três efeitos apareceram:
 - **Tablet em pé (768×1024):** a janela é a maior, com o dobro da área. No Q2, o olho já se lê como olho, com o arco da pupila e as duas pálpebras, e a abertura abstrata se perde. O recuo encolhe para 4,0×.

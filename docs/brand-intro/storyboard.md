@@ -57,7 +57,7 @@ O guia pede que formação, revelação, escala, painéis/padrões e saída só 
 | **E1** o logo no centro | lockup com 576 px | lockup com 281 px | desktop: 40% da largura, entre 480 e 640 px; celular: 72% |
 | **E0** o logo no cabeçalho | 163 px (o desenho do PNG de 164×36) | 145 px (PNG de 146×32) | posição e tamanho do logo real |
 
-**Revisto na etapa 06 (aguardando aprovação):** E3 passou a ser calculado pela área da tela (olho com 4,1 × √(W·H) de largura). Nas duas telas acima, o olho muda 1% (4.668 e 2.352 px); em outras proporções, a janela da marca deixa de variar 3×. Ver `compositions.md`, §3.
+**Revisto na etapa 06 (aprovado):** E3 passou a ser calculado pela área da tela (olho com 4,1 × √(W·H) de largura). Nas duas telas acima, o olho muda 1% (4.668 e 2.352 px); em outras proporções, a janela da marca deixa de variar 3×. Ver `compositions.md`, §3.
 
 **Toda mudança de escala é uma câmera só**, com escala uniforme em torno de um ponto fixo (pivô):
 - **C2, E3 → E2:** o pivô é a fenda. Ela fica parada na tela (em 444, 441 no desktop) e tudo se afasta dela.
@@ -160,6 +160,8 @@ Ficou a de 31,4°. As outras ficam como opção no laboratório.
 
 **Revisto na etapa 05 (aprovado):** no laboratório, a de 31,4° mostrou a quina de cima do M solta ao lado do olho por ~0,15 s, uma cunha como a da frente em X. A vertical, que segue as hastes das letras, passou a ser o padrão; a de 31,4° ficou como opção. Ver `logo-formation.md`, §4.2.
 
+**Revisto na etapa 07 (aguardando aprovação):** o nome passou a começar em 1,62 / 2,28 s (era 1,50 / 2,15), com a curva `cubic-bezier(.3, 0, .2, 1)` no lugar da power3.inOut; o fim continua em 2,05 / 2,95 s. Com os tempos acima, na compacta, o M aparecia com 88% do zoom do segundo recuo por fazer, enorme, e a primeira haste dele ficava 5 quadros sozinha ao lado do olho, lida como "OI" (7,5 quadros na expressiva). Agora o M chega logo depois do pico de velocidade do recuo, com metade do zoom por fazer, e a haste passa em 2 quadros (3,3 na expressiva). Os tempos do storyboard continuam no laboratório (`?tempos=storyboard`). Ver `timeline.md`, §3.
+
 ### C5 · Pouso (Q8)
 
 - **Enquadramento:** E1 → E0.
@@ -206,7 +208,7 @@ Segundos desde o início. Figura: `capturas/03-timeline.webp`.
 | C3 pupila | 0,95–1,35 | 1,30–1,90 |
 | C3 brilho | 1,05–1,40 | 1,45–1,95 |
 | C4 recuo E2 → E1 | 1,40–2,00 | 1,95–2,85 |
-| C4 nome | 1,50–2,05 | 2,15–2,95 |
+| C4 nome | 1,50–2,05 · **1,62–2,05** desde a etapa 07 | 2,15–2,95 · **2,28–2,95** desde a etapa 07 |
 | clímax parado | 2,05–2,30 | 2,95–3,45 |
 | C5 pouso E1 → E0 | 2,30–2,80 | 3,45–4,10 |
 | C6 abre até o hero | 2,60–2,90 | 3,85–4,25 |

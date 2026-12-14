@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 a 05 aprovadas; etapa 06 (composições) entregue e **aguardando aprovação**, com uma decisão a confirmar: a escala E3 calculada pela área da tela, no lugar da regra só pela largura. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
+**Estado atual:** etapas 01 a 06 aprovadas; etapa 07 (ritmo e timeline final) entregue e **aguardando aprovação**, com duas decisões a confirmar: o ajuste do tempo do nome e a duração (compacta, 3,3 s, recomendada). O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
 
 ## Etapas
 
@@ -12,8 +12,8 @@
 | 03 | Storyboard e timeline | **Aprovada:** compacta (3,3 s) como ponto de partida (2026-12-14) | `storyboard.md`, `capturas/03-*` |
 | 04 | Arquitetura e laboratório de motion | **Aprovada** (2026-12-14) | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
 | 05 | Formação e revelação do logotipo | **Aprovada:** frente do nome vertical (2026-12-14) | `logo-formation.md`, `capturas/05-*`; código em `omega-site/frontend/src/intro/` |
-| 06 | Composições, padrões e transformações | Entregue; aguardando aprovação | `compositions.md`, `capturas/06-*`; código em `omega-site/frontend/src/intro/` |
-| 07 | Tipografia, ritmo e timeline final | Não iniciada | — |
+| 06 | Composições, padrões e transformações | **Aprovada:** E3 pela área da tela (2026-12-14) | `compositions.md`, `capturas/06-*`; código em `omega-site/frontend/src/intro/` |
+| 07 | Tipografia, ritmo e timeline final | Entregue; aguardando aprovação | `timeline.md`, `capturas/07-*`; código em `omega-site/frontend/src/intro/` |
 | 08 | Transição orgânica para a página inicial | Não iniciada | — |
 | 09 | Refinamento visual e testes | Não iniciada | `qa.md` |
 | 10 | Finalização e possibilidade de reuso | Não iniciada | — |
@@ -27,20 +27,48 @@
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 06** (`compositions.md`), em especial a escala E3 pela área da tela (§3). A regra do storyboard continua no laboratório (`?e3=largura`); voltar a ela é trocar uma constante.
+1. **Aprovação da etapa 07** (`timeline.md`): o novo tempo do nome (§3) e a duração. A recomendação é a compacta, de 3,3 s (§6). Os tempos do storyboard continuam no laboratório (`?tempos=storyboard`), e voltar a eles é trocar os tempos e a curva do nome em `cenas.js` (`timeline.md`, §12).
 2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos). É o que resolve o desvio que sobra nas quinas de TECH (até 4 px no tamanho da fonte; ver `logo-formation.md`, §5).
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
 5. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular ajuda a medir o risco 2 do storyboard (desempenho da abertura) e a ver a formação na tela real.
 6. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
 7. **Primeiro quadro longo** (etapa 08): o primeiro desenho do palco leva até ~130 ms com a CPU 4× mais lenta. A tela ainda é azul lisa, então não se vê, mas atrasa a largada (`compositions.md`, §7).
+8. **Pouso e abertura se sobrepõem** (etapa 08): a abertura começa quando ainda falta 15–20% do caminho do logo até o cabeçalho. Não disputa a atenção no laboratório, mas é a ligação com a home real e vai ser revista lá (`timeline.md`, §4).
 
 ## Registro
+
+### 2026-12-14 · Etapa 07 — tipografia, ritmo e timeline final
+
+- **Decisões recebidas:** etapa 06 aprovada ("prossiga seguindo recomendações"), com a escala E3 pela área da tela como padrão; a regra pela largura fica só como opção no laboratório.
+- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+  - **O nome começa mais tarde** (1,62 s na compacta, 2,28 s na expressiva; eram 1,50 e 2,15), com a curva `cubic-bezier(.3, 0, .2, 1)`. No storyboard, na compacta, o M aparecia com 88% do zoom do segundo recuo por fazer, e a primeira haste dele ficava 5 quadros sozinha ao lado do olho, lida como "OI". Agora chega com ~52% por fazer, e a haste passa em 2 quadros. O fim, a pausa e a duração não mudam. É o único ajuste no storyboard, e os tempos antigos continuam no laboratório (`?tempos=storyboard`).
+  - **As pausas ficam:** o palco (buffer do primeiro quadro), o foco entre os dois recuos, o clímax parado e o assentamento na linha do hero. Fora delas, a compacta não tem tempo morto.
+  - **Duração: a compacta, de 3,3 s.** A expressiva leva 1,55 s a mais, com 0,73 s a mais de tela quase parada, e não mostra nada novo.
+  - A tipografia é só o wordmark do logo, revelado pela frente vertical (uma máscara), sem texto novo. A intro não tem som, e a medida de lampejos fica abaixo do limite do WCAG.
+  - O pouso e a abertura se sobrepõem 0,2 s; ficam para a etapa 08 (pendência 8).
+- **Arquivos no `omega-site`** (branch `claude/charming-turing-ex4qfg`, commit `b9ad305`):
+  - alterados: `frontend/src/intro/cenas.js` (tempos do nome, `TEMPOS_STORYBOARD`, `temposDe`), `motor.js` (curva `nome`), `motor.test.js` (5 testes novos), `PalcoIntro.jsx` (prop `tempos`), `lab.css` (linha do tempo), `frontend/src/paginas/IntroLab.jsx` (seletor "Tempos", linha do tempo, `&tempos=`) e `frontend/scripts/intro-lab.mjs` (reinício, seek, reprodução repetida, laço e tempos).
+- **Arquivos neste repositório:**
+  - `docs/brand-intro/timeline.md` (novo);
+  - `docs/brand-intro/ferramentas/ritmo_07.py`, `ritmo_07.cjs` e `painel_07.cjs` (novos);
+  - `docs/brand-intro/capturas/07-ritmo.webp`, `07-transicoes.webp`, `07-nome.webp`, `07-lab-linha-do-tempo.webp`, `07-compacta-x-expressiva-desktop.mp4`, `07-compacta-x-expressiva-celular.mp4`, `07-nome-desktop.mp4` e `07-nome-celular.mp4` (novos);
+  - `docs/brand-intro/storyboard.md` (nota na C4 e na linha do tempo), `architecture.md` (seletor "Tempos", linha do tempo, `&tempos=`), `compositions.md` (status aprovado) e `progress.md`.
+- **Validação:**
+  - `npm test`: 69 testes passam (5 novos). O teste novo do nome falha com os tempos do storyboard.
+  - `npm run lab:testar`: 53 verificações passam, com reinício, seek, três reproduções seguidas (um pedido de quadro por quadro), laço e `?tempos=storyboard`.
+  - Ritmo e lampejos medidos quadro a quadro nas três variantes e duas telas (`ritmo_07.py`).
+  - Build do site comparado com o da `main`: igual ao das etapas 04 a 06.
+- **Limitações:**
+  - só Chromium sem tela;
+  - a medida de movimento conta pixels, não modela a percepção;
+  - o pouso e a abertura não foram revistos (etapa 08).
+- **Próximo passo:** com a etapa 07 aprovada (e a duração decidida), a etapa 08: transição orgânica para a página inicial. É a primeira que altera a home, então precisa de autorização.
 
 ### 2026-12-14 · Etapa 06 — composições
 
 - **Decisões recebidas:** etapa 05 aprovada ("prossegue conforme recomendações"), com a frente do nome vertical como padrão; a de 31,4° fica só como opção no laboratório.
-- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+- **Decisões tomadas nesta etapa** (aprovadas em 2026-12-14):
   - Sem painéis, repetição, padrões ou ondas extras: o storyboard aprovado os excluiu. O desenvolvimento ficou em escala ampla, recortes, espaço negativo e contraste, dentro das cenas aprovadas.
   - **Escala E3 pela área da tela:** o olho com 4,1 × √(W·H) de largura, de modo que a tela mostra sempre ~3.513 unidades² da marca. Nas duas telas do storyboard, muda 1%. Em 11 telas, a regra antiga variava 3× a área vista: o tablet em pé lia o olho já no corte, a ultralarga fazia um recuo de 9,1× com pico de 18,5% por quadro, e havia um salto de quase 2× em 640 px. A regra antiga continua no laboratório.
   - Os recortes (`clipPath`) ficam: juntos, custam ~0,1 ms de pintura por quadro.
@@ -215,11 +243,12 @@
 
 ## Rollback
 
-- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 06.
+- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 07.
 - **No `omega-site`:**
-  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em três commits (`101d367` da etapa 04, `2500808` da etapa 05 e `e66538b` da etapa 06);
+  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em quatro commits (`101d367` da etapa 04, `2500808` da etapa 05, `e66538b` da etapa 06 e `b9ad305` da etapa 07);
   - para voltar só a frente do nome à de 31,4°, basta trocar `FRENTE_PADRAO` em `src/intro/motor.js`;
   - para voltar só a escala E3 à regra do storyboard, basta trocar `REGRA_E3_PADRAO` para `'largura'` no mesmo arquivo;
+  - para voltar só o nome aos tempos do storyboard, basta usar em `src/intro/cenas.js` os valores de `TEMPOS_STORYBOARD` (`timeline.md`, §12);
   - para desfazer, basta não juntar o branch ou apagá-lo;
   - a `main` e o site publicado não foram tocados.
 - **`marca.js`:** é gerado a partir de `vetor-provisorio/` por `ferramentas/exportar_marca.cjs`. Trocar o vetor é rodar o exportador de novo.

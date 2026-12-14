@@ -144,6 +144,8 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 | Versão | — | compacta, expressiva ou reduzida (movimento reduzido) |
 | Frente do nome | — | reta (padrão desde a etapa 05) ou barra a 31,4° (comparação do risco 7 do storyboard; ver `logo-formation.md`) |
 | Escala E3 | — | área da tela (padrão desde a etapa 06) ou largura (a regra do storyboard; ver `compositions.md`) |
+| Tempos | — | os da etapa 07 (padrão) ou os do storyboard, que só mudam o nome (ver `timeline.md`) |
+| Linha do tempo | — | mostra as trilhas da versão, com um cursor no tempo atual (ligada a partir de 640 px de largura) |
 | Velocidade | — | 0,1× a 2× (risco 1: ver o pico de perto) |
 | Laço | — | toca sem parar |
 | Esconder | H | esconde o painel |
@@ -156,11 +158,12 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 - `&velocidade=0.25`;
 - `&frente=barra` (a frente de 31,4°);
 - `&e3=largura` (a escala E3 do storyboard);
+- `&tempos=storyboard` (o nome com os tempos e a curva do storyboard);
 - `&laco=1`;
 - `&auto=0` (não toca sozinho);
 - `&painel=0`.
 
-**Nos testes,** a página expõe `window.__introLab`: `ir`, `tocar`, `pausar`, `quadros()`, `cenas()`, `t`, `duracao`, `estado` e `medidas`, além dos seletores do painel (`versao`, `frente`, `e3`, `velocidade`, `painel`).
+**Nos testes,** a página expõe `window.__introLab`: `ir`, `tocar`, `pausar`, `quadros()`, `cenas()`, `trilhas()` (os intervalos das trilhas), `t`, `duracao`, `estado` e `medidas`, além dos seletores do painel (`versao`, `frente`, `e3`, `tempos`, `velocidade`, `laco`, `painel`).
 
 **Capturas da documentação,** com o laboratório aberto:
 
@@ -265,9 +268,9 @@ Tempos, cenas, curvas e enquadramentos são os aprovados. Mudou só a implementa
 ## Rollback
 
 **No `omega-site`:**
-- tudo está no branch `claude/charming-turing-ex4qfg`, num commit só, e a `main` não foi tocada;
+- tudo está no branch `claude/charming-turing-ex4qfg`, num commit por etapa (lista em `progress.md`, Rollback), e a `main` não foi tocada;
 - para desfazer, basta não juntar o branch ou apagá-lo;
-- se já tiver sido juntado, reverta o commit.
+- se já tiver sido juntado, reverta os commits.
 
 Os arquivos alterados são `.gitignore`, `frontend/package.json`, `frontend/src/App.jsx` e `frontend/src/index.css`. O resto é novo: `src/intro/`, `src/paginas/IntroLab.jsx` e `scripts/intro-lab.mjs`.
 
