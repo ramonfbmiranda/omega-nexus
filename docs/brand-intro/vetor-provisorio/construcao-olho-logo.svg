@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 243.01 180" fill="currentColor" role="img" aria-labelledby="t">
+  <title id="t">Olho do logo: partes e construção</title>
+  <desc>PROVISÓRIO: vetorizado em 2026-12-14 a partir de omega-site/marca/originais/logo-fundo-azul.png (PNG) para a Brand Intro, com autorização do dono da marca. Substituir pelo arquivo original assim que existir. Unidades = pixels do PNG de origem, com a origem no canto da forma.</desc>
+  <!-- partes da marca (iguais às do omega-tech.svg) -->
+  <path id="palpebra-superior" d="M1.12 103.16C0.39 95.43 -0.54 88.09 0.76 80.34C5.99 49.39 37.67 26.15 64.88 14.43C80.89 7.53 97.33 2.61 114.73 0.76C156.01 -3.64 206.82 10.03 231.24 46.05C237.06 54.64 240.6 63.46 243.55 73.31L225.27 84.46C210.42 69.51 196.04 55.35 177.76 44.97C110.09 6.52 50.68 62.7 1.12 103.16Z"/>
+  <path id="palpebra-inferior" d="M12.35 124.6L43.04 92.14C51.13 103.67 59.09 115.15 70.01 124.23C77.43 130.4 85.49 135.77 94.54 139.27C152.76 161.79 186.82 119.67 225.27 84.46L243.55 98.72C241.5 105.42 239.5 111.65 236.33 117.93C230.63 129.22 221.57 138.6 212.19 146.84C174.73 179.79 124.2 188.05 77.17 172.45C48.5 162.94 30.45 148.22 12.35 124.6Z"/>
+  <!-- pupila separada do brilho, para animar cada um -->
+  <defs><mask id="sem-brilho" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000"><rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff"/><circle id="brilho" cx="162.58" cy="66.06" r="19.74" fill="#000"/></mask></defs>
+  <g mask="url(#sem-brilho)"><ellipse id="pupila-elipse" cx="127.01" cy="87.46" rx="32.5" ry="30.15" transform="rotate(-0.85 127.01 87.46)"/></g>
+  <!-- construção (não é marca): abertura em amêndoa, fechada na boca da fenda -->
+  <path id="abertura" d="M43.04 92.14L43.66 93.03L44.9 94.8L46.15 96.57L47.4 98.33L48.66 100.09L49.92 101.83L51.2 103.57L52.49 105.29L53.8 107L55.13 108.68L56.48 110.35L57.85 112L59.25 113.63L60.68 115.23L62.14 116.81L63.64 118.36L65.17 119.87L66.74 121.36L68.35 122.81L70.01 124.23L70.58 124.7L71.73 125.64L72.9 126.56L74.07 127.47L75.25 128.36L76.45 129.23L77.66 130.09L78.88 130.93L80.11 131.75L81.35 132.55L82.61 133.33L83.88 134.09L85.16 134.82L86.46 135.54L87.77 136.22L89.09 136.89L90.43 137.52L91.78 138.13L93.15 138.71L94.54 139.27L98.97 140.87L107.56 143.35L115.8 144.89L123.72 145.56L131.33 145.41L138.68 144.5L145.76 142.89L152.62 140.64L159.26 137.8L165.73 134.43L172.03 130.6L178.19 126.35L184.24 121.74L190.19 116.84L196.08 111.7L201.91 106.38L207.73 100.94L213.54 95.44L219.38 89.92L225.27 84.46L224.12 83.31L221.85 81.03L219.57 78.76L217.29 76.5L215.01 74.27L212.72 72.07L210.41 69.88L208.09 67.73L205.76 65.61L203.4 63.52L201.01 61.46L198.59 59.45L196.14 57.47L193.65 55.54L191.13 53.65L188.55 51.81L185.94 50.02L183.27 48.28L180.54 46.59L177.76 44.97L172.57 42.19L162.29 37.72L152.14 34.61L142.13 32.77L132.25 32.11L122.51 32.54L112.9 33.98L103.44 36.32L94.11 39.49L84.92 43.39L75.88 47.94L66.98 53.04L58.23 58.61L49.62 64.56L41.16 70.79L32.85 77.23Z" fill="none" stroke="#ff2d8a" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+  <g id="pontos-focais" fill="#ff2d8a">
+    <circle id="f-pupila" cx="127.01" cy="87.46" r="1.2"/>
+    <circle id="f-brilho" cx="162.58" cy="66.06" r="1.2"/>
+    <circle id="f-entalhe" cx="225.27" cy="84.46" r="1.2"/>
+    <circle id="f-fenda" cx="37.94" cy="84.69" r="1.2"/>
+  </g>
+</svg>

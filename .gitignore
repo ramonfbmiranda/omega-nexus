@@ -1,3 +1,6 @@
 # Material de referência de terceiros (vídeo da Atlas e frames extraídos).
 # O repositório é público: mantenha a referência apenas localmente.
 docs/brand-intro/reference/
+
+# Cache do Python gerado pelas ferramentas.
+__pycache__/
