@@ -57,6 +57,8 @@ O guia pede que formação, revelação, escala, painéis/padrões e saída só 
 | **E1** o logo no centro | lockup com 576 px | lockup com 281 px | desktop: 40% da largura, entre 480 e 640 px; celular: 72% |
 | **E0** o logo no cabeçalho | 163 px (o desenho do PNG de 164×36) | 145 px (PNG de 146×32) | posição e tamanho do logo real |
 
+**Revisto na etapa 06 (aguardando aprovação):** E3 passou a ser calculado pela área da tela (olho com 4,1 × √(W·H) de largura). Nas duas telas acima, o olho muda 1% (4.668 e 2.352 px); em outras proporções, a janela da marca deixa de variar 3×. Ver `compositions.md`, §3.
+
 **Toda mudança de escala é uma câmera só**, com escala uniforme em torno de um ponto fixo (pivô):
 - **C2, E3 → E2:** o pivô é a fenda. Ela fica parada na tela (em 444, 441 no desktop) e tudo se afasta dela.
 - **C4, E2 → E1:** o pivô cai praticamente na fenda de novo: a 4 unidades do vetor dela no desktop e a 16 no celular (o olho tem 243 de largura). Os dois recuos parecem um só gesto, em dois tempos, com o foco no meio.
@@ -156,7 +158,7 @@ Tempos no formato **compacta / expressiva**. Os pontos focais são os da `motion
 
 Ficou a de 31,4°. As outras ficam como opção no laboratório.
 
-**Revisto na etapa 05 (aguardando aprovação):** no laboratório, a de 31,4° mostrou a quina de cima do M solta ao lado do olho por ~0,15 s, uma cunha como a da frente em X. A vertical, que segue as hastes das letras, passou a ser o padrão; a de 31,4° ficou como opção. Ver `logo-formation.md`, §4.2.
+**Revisto na etapa 05 (aprovado):** no laboratório, a de 31,4° mostrou a quina de cima do M solta ao lado do olho por ~0,15 s, uma cunha como a da frente em X. A vertical, que segue as hastes das letras, passou a ser o padrão; a de 31,4° ficou como opção. Ver `logo-formation.md`, §4.2.
 
 ### C5 · Pouso (Q8)
 
@@ -246,7 +248,7 @@ São as mesmas cenas e os mesmos estados (os quadros Q0–Q11 valem para as duas
 
 - **Escalas proporcionais à tela**, pelas regras do §2. Em telas largas, o lockup em E1 para em 640 px.
 - **Celular:**
-  - E3 é mais fechado (6,1× a largura), para o quadro inicial continuar abstrato numa tela estreita;
+  - E3 é mais fechado (6,1× a largura), para o quadro inicial continuar abstrato numa tela estreita (desde a etapa 06, isso sai da regra pela área, sem degrau em 640 px);
   - E2 é limitado pela largura (80%);
   - o pouso é curto (1,9×), porque o logo do celular já é grande em relação à tela.
 - **Paisagem e telas baixas:** E2 passa a ser limitado pela altura (62%). Quando a tela é tão baixa que o olho do hero some (o hero o esconde quando o espaço dele fica abaixo de 90 px), a abertura não tem alvo. A proposta é abri-la no centro do hero com a proporção da amêndoa, decisão da etapa 08.

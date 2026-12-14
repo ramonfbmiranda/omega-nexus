@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 05 · Formação e revelação do logotipo
 
-**Status:** entregue, aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovada em 2026-12-14, com a frente do nome vertical · **Data:** 2026-12-14
 
 **Escopo desta etapa:**
 - a formação do olho oficial e a passagem do símbolo para o lockup, nas cenas C1 a C4 (corte, recuo, foco, nome e clímax), no laboratório;
@@ -14,7 +14,7 @@
 
 **Onde está o código:** repositório `ramonfbmiranda/omega-site`, branch `claude/charming-turing-ex4qfg`, commit `2500808` (sobre o `101d367` da etapa 04). Nada foi para a `main` nem foi publicado.
 
-**Uma decisão para aprovar:** a frente que revela o nome deixou de ser a de 31,4° do storyboard e passou a ser **vertical** (§4.2). A de 31,4° continua no laboratório, para comparar: `/intro-lab?frente=barra`.
+**Decisão aprovada:** a frente que revela o nome deixou de ser a de 31,4° do storyboard e passou a ser **vertical** (§4.2). A de 31,4° continua no laboratório, para comparar: `/intro-lab?frente=barra`.
 
 **Figuras e vídeos desta etapa:**
 - `capturas/05-formacao-desktop.webp` e `capturas/05-formacao-celular.webp`: 16 quadros, do corte ao clímax;
@@ -87,7 +87,7 @@ Todas as curvas são monótonas e ficam entre 0 e 1: não há *overshoot*, *back
 - **Por que a folga:** a primeira versão do ajuste deixava o círculo encostado na pupila desde o começo. Com isso, a suavização da borda do recorte marcava a pupila entre 0,7 s e 0,95 s, com diferença de até 51/255 em até 180 px. O teste novo do navegador pegou o problema (§7), e a versão final, com a folga, já foi conferida.
 - **Prancha:** `capturas/05-foco-pupila.webp`.
 
-### 4.2 Frente do nome vertical (decisão para aprovar)
+### 4.2 Frente do nome vertical (decisão aprovada)
 
 O storyboard escolheu uma frente paralela ao corte de cima do entalhe (31,4°). Ele deixou a comparação com a vertical como risco 7 ("pode parecer itálico"), para o laboratório. A comparação, quadro a quadro (`capturas/05-frente-nome-*.webp`), mostrou:
 

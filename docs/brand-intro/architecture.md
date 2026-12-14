@@ -143,6 +143,7 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 | Quadro Q0–Q11 | — | vai a um quadro-chave do storyboard |
 | Versão | — | compacta, expressiva ou reduzida (movimento reduzido) |
 | Frente do nome | — | reta (padrão desde a etapa 05) ou barra a 31,4° (comparação do risco 7 do storyboard; ver `logo-formation.md`) |
+| Escala E3 | — | área da tela (padrão desde a etapa 06) ou largura (a regra do storyboard; ver `compositions.md`) |
 | Velocidade | — | 0,1× a 2× (risco 1: ver o pico de perto) |
 | Laço | — | toca sem parar |
 | Esconder | H | esconde o painel |
@@ -154,11 +155,12 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 - `&t=1.2` (abre parado nesse ponto, para inspecionar um quadro sem tocar);
 - `&velocidade=0.25`;
 - `&frente=barra` (a frente de 31,4°);
+- `&e3=largura` (a escala E3 do storyboard);
 - `&laco=1`;
 - `&auto=0` (não toca sozinho);
 - `&painel=0`.
 
-**Nos testes,** a página expõe `window.__introLab`: `ir`, `tocar`, `pausar`, `quadros()`, `cenas()`, `t`, `duracao`, `estado` e `medidas`.
+**Nos testes,** a página expõe `window.__introLab`: `ir`, `tocar`, `pausar`, `quadros()`, `cenas()`, `t`, `duracao`, `estado` e `medidas`, além dos seletores do painel (`versao`, `frente`, `e3`, `velocidade`, `painel`).
 
 **Capturas da documentação,** com o laboratório aberto:
 

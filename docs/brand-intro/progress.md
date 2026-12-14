@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 a 04 aprovadas; etapa 05 (formação e revelação do logotipo) entregue e **aguardando aprovação**, com uma decisão a confirmar: a frente do nome vertical no lugar da de 31,4°. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
+**Estado atual:** etapas 01 a 05 aprovadas; etapa 06 (composições) entregue e **aguardando aprovação**, com uma decisão a confirmar: a escala E3 calculada pela área da tela, no lugar da regra só pela largura. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
 
 ## Etapas
 
@@ -11,8 +11,8 @@
 | 02 | Geometria e identidade em movimento | **Aprovada** (2026-12-14) | `motion-language.md`, `vetor-provisorio/`, `ferramentas/` |
 | 03 | Storyboard e timeline | **Aprovada:** compacta (3,3 s) como ponto de partida (2026-12-14) | `storyboard.md`, `capturas/03-*` |
 | 04 | Arquitetura e laboratório de motion | **Aprovada** (2026-12-14) | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
-| 05 | Formação e revelação do logotipo | Entregue; aguardando aprovação | `logo-formation.md`, `capturas/05-*`; código em `omega-site/frontend/src/intro/` |
-| 06 | Composições, padrões e transformações | Não iniciada | — |
+| 05 | Formação e revelação do logotipo | **Aprovada:** frente do nome vertical (2026-12-14) | `logo-formation.md`, `capturas/05-*`; código em `omega-site/frontend/src/intro/` |
+| 06 | Composições, padrões e transformações | Entregue; aguardando aprovação | `compositions.md`, `capturas/06-*`; código em `omega-site/frontend/src/intro/` |
 | 07 | Tipografia, ritmo e timeline final | Não iniciada | — |
 | 08 | Transição orgânica para a página inicial | Não iniciada | — |
 | 09 | Refinamento visual e testes | Não iniciada | `qa.md` |
@@ -27,19 +27,47 @@
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 05** (`logo-formation.md`), em especial a frente do nome vertical (§4.2). A de 31,4° do storyboard continua no laboratório (`?frente=barra`); voltar a ela é trocar uma constante.
+1. **Aprovação da etapa 06** (`compositions.md`), em especial a escala E3 pela área da tela (§3). A regra do storyboard continua no laboratório (`?e3=largura`); voltar a ela é trocar uma constante.
 2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos). É o que resolve o desvio que sobra nas quinas de TECH (até 4 px no tamanho da fonte; ver `logo-formation.md`, §5).
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
 5. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular ajuda a medir o risco 2 do storyboard (desempenho da abertura) e a ver a formação na tela real.
 6. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
+7. **Primeiro quadro longo** (etapa 08): o primeiro desenho do palco leva até ~130 ms com a CPU 4× mais lenta. A tela ainda é azul lisa, então não se vê, mas atrasa a largada (`compositions.md`, §7).
 
 ## Registro
+
+### 2026-12-14 · Etapa 06 — composições
+
+- **Decisões recebidas:** etapa 05 aprovada ("prossegue conforme recomendações"), com a frente do nome vertical como padrão; a de 31,4° fica só como opção no laboratório.
+- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+  - Sem painéis, repetição, padrões ou ondas extras: o storyboard aprovado os excluiu. O desenvolvimento ficou em escala ampla, recortes, espaço negativo e contraste, dentro das cenas aprovadas.
+  - **Escala E3 pela área da tela:** o olho com 4,1 × √(W·H) de largura, de modo que a tela mostra sempre ~3.513 unidades² da marca. Nas duas telas do storyboard, muda 1%. Em 11 telas, a regra antiga variava 3× a área vista: o tablet em pé lia o olho já no corte, a ultralarga fazia um recuo de 9,1× com pico de 18,5% por quadro, e havia um salto de quase 2× em 640 px. A regra antiga continua no laboratório.
+  - Os recortes (`clipPath`) ficam: juntos, custam ~0,1 ms de pintura por quadro.
+  - Densidade do celular em pé (56% de branco no Q2) mantida: é a composição aprovada.
+- **Arquivos no `omega-site`** (branch `claude/charming-turing-ex4qfg`, commit `e66538b`):
+  - alterados: `frontend/src/intro/motor.js` (`REGRAS_E3`, `REGRA_E3_PADRAO`, opção `regraE3`), `motor.test.js` (2 testes novos), `PalcoIntro.jsx` (prop `regraE3`), `frontend/src/paginas/IntroLab.jsx` (seletor "Escala E3" e `&e3=`) e `frontend/scripts/intro-lab.mjs` (2 verificações novas por tela).
+- **Arquivos neste repositório:**
+  - `docs/brand-intro/compositions.md` (novo);
+  - `docs/brand-intro/ferramentas/composicoes_06.py`, `composicoes_06.cjs` e `custo_06.cjs` (novos);
+  - `docs/brand-intro/capturas/06-composicoes.webp` e `06-e3-largura-x-area.webp` (novos);
+  - `docs/brand-intro/storyboard.md` (nota na tabela de escalas e no §6), `architecture.md` (seletor e parâmetro `e3`) e `progress.md`.
+- **Validação:**
+  - Matriz de 11 telas × 2 regras, com 7 quadros-chave e 61 quadros do desenvolvimento cada: nenhuma lasca persiste, e as soltas duram no máximo 2 quadros seguidos.
+  - Pico de escala por quadro em até 16,8% com a regra nova, dentro dos 15–17% aprovados.
+  - `npm test`: 64 testes passam (2 novos).
+  - `npm run lab:testar`: 39 verificações passam. A nova verificação do padrão falha com a regra antiga.
+  - Build do site comparado com o da `main`: igual ao das etapas 04 e 05.
+- **Limitações:**
+  - só Chromium sem tela;
+  - CPU lenta emulada, não um aparelho fraco de verdade;
+  - o primeiro quadro longo fica para a etapa 08.
+- **Próximo passo:** com a etapa 06 aprovada (e a regra de E3 decidida), a etapa 07: tipografia, ritmo e timeline final.
 
 ### 2026-12-14 · Etapa 05 — formação e revelação do logotipo
 
 - **Decisões recebidas:** etapa 04 aprovada ("pode seguir conforme recomendações"): arquitetura, laboratório e a documentação mantida neste repositório (era a pendência 5, resolvida).
-- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+- **Decisões tomadas nesta etapa** (aprovadas em 2026-12-14):
   - Técnica: recortes (`clipPath`) e escala uniforme sobre as formas preenchidas do vetor. `stroke-dashoffset` foi descartado (não há traços na marca) e morphing também (deformaria a marca).
   - Brilho sem tempo morto: o círculo só existe a partir do início do brilho e surge 1 unidade antes de encostar na pupila. A mordida passa de 1,145 s para 1,094 s.
   - **Frente do nome vertical** no lugar da de 31,4°. A de 31,4° mostrava a quina de cima do M solta ao lado do olho por ~0,15 s. A comparação estava prevista no storyboard (risco 7), e a de 31,4° continua no laboratório.
@@ -66,8 +94,6 @@
   - só Chromium sem tela;
   - pouso e abertura não revisados nesta etapa.
 - **Próximo passo:** com a etapa 05 aprovada (e a frente do nome decidida), a etapa 06: composições, padrões e transformações.
-
-### 2026-12-14 · Etapa 04 — arquitetura e laboratório de motion
 
 ### 2026-12-14 · Etapa 04 — arquitetura e laboratório de motion
 
@@ -106,7 +132,7 @@
 ### 2026-12-14 · Etapa 03 — storyboard e timeline
 
 - **Decisões recebidas:** etapa 02 aprovada ("prossegue"): vetor provisório como base, só o olho do logo, invariantes e variáveis, `#0066FF`.
-- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+- **Decisões tomadas nesta etapa** (aprovadas em 2026-12-14):
   - Sete cenas: C0 palco, C1 corte, C2 recuo, C3 foco, C4 nome (clímax), C5 pouso, C6 abertura. Painéis e padrões ficaram de fora.
   - O foco da pupila passou para E2 (o olho sozinho e grande), porque no tamanho do logo a pupila tem ~37 px e o foco seria invisível. É o único ajuste no conceito da D2.
   - Toda mudança de escala é uma câmera só, com escala uniforme em torno de um pivô; os dois recuos pivotam praticamente na fenda.
@@ -135,7 +161,7 @@
   - D2 · Abertura aprovada.
   - Lida como autorização para vetorizar a partir dos PNG, como provisório e reversível.
   - Cor sem resposta: `#0066FF` adotado como hipótese de trabalho.
-- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+- **Decisões tomadas nesta etapa** (aprovadas em 2026-12-14):
   - A marca tem **dois desenhos de olho** (IoU 0,90 entre eles): o do logo e o avulso. Proposta: a intro usa só o olho do logo, porque é ele que termina no cabeçalho.
   - Gramática de movimento: só escala uniforme; quatro pontos focais (fenda, entalhe, pupila, brilho); níveis de escala E0–E3; só ângulos da própria marca; sem *overshoot*; *morph* só na máscara de abertura, nunca na marca.
   - Enquadramento inicial preferido: F-fenda; alternativa: F-entalhe.
@@ -189,10 +215,11 @@
 
 ## Rollback
 
-- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 05.
+- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 06.
 - **No `omega-site`:**
-  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em dois commits (`101d367` da etapa 04 e `2500808` da etapa 05);
+  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em três commits (`101d367` da etapa 04, `2500808` da etapa 05 e `e66538b` da etapa 06);
   - para voltar só a frente do nome à de 31,4°, basta trocar `FRENTE_PADRAO` em `src/intro/motor.js`;
+  - para voltar só a escala E3 à regra do storyboard, basta trocar `REGRA_E3_PADRAO` para `'largura'` no mesmo arquivo;
   - para desfazer, basta não juntar o branch ou apagá-lo;
   - a `main` e o site publicado não foram tocados.
 - **`marca.js`:** é gerado a partir de `vetor-provisorio/` por `ferramentas/exportar_marca.cjs`. Trocar o vetor é rodar o exportador de novo.
