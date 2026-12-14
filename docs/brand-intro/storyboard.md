@@ -156,6 +156,8 @@ Tempos no formato **compacta / expressiva**. Os pontos focais são os da `motion
 
 Ficou a de 31,4°. As outras ficam como opção no laboratório.
 
+**Revisto na etapa 05 (aguardando aprovação):** no laboratório, a de 31,4° mostrou a quina de cima do M solta ao lado do olho por ~0,15 s, uma cunha como a da frente em X. A vertical, que segue as hastes das letras, passou a ser o padrão; a de 31,4° ficou como opção. Ver `logo-formation.md`, §4.2.
+
 ### C5 · Pouso (Q8)
 
 - **Enquadramento:** E1 → E0.
@@ -280,7 +282,7 @@ São as mesmas cenas e os mesmos estados (os quadros Q0–Q11 valem para as duas
 | 4 | As animações do hero (bolinha, anéis, brilho) continuam rodando sob o palco | a bolinha está num ponto qualquer quando a abertura passa; aceitável. Coordenar só se incomodar (etapa 08) |
 | 5 | O logo pousa sobre o PNG do cabeçalho, ~1% achatado | diferença de ~0,3 px; cabeçalho em SVG, se autorizado na etapa 08 |
 | 6 | O primeiro branco só aparece em 0,19 / 0,26 s | se parecer carregamento, encurtar o C0 |
-| 7 | A frente de 31,4° pode parecer "itálico" | comparar com a vertical no laboratório |
+| 7 | A frente de 31,4° pode parecer "itálico" | comparar com a vertical no laboratório (feito na etapa 05: `logo-formation.md`, §4.2) |
 | 8 | O animático usa a home como captura parada e não mede desempenho | o laboratório (04) roda no navegador, com a página real |
 
 ---

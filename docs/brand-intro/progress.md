@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 a 03 aprovadas; etapa 04 (arquitetura e laboratório) entregue e **aguardando aprovação**. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
+**Estado atual:** etapas 01 a 04 aprovadas; etapa 05 (formação e revelação do logotipo) entregue e **aguardando aprovação**, com uma decisão a confirmar: a frente do nome vertical no lugar da de 31,4°. O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
 
 ## Etapas
 
@@ -10,8 +10,8 @@
 | 01 | Direção criativa | **Aprovada:** D2 · Abertura (2026-12-14) | `creative-direction.md` |
 | 02 | Geometria e identidade em movimento | **Aprovada** (2026-12-14) | `motion-language.md`, `vetor-provisorio/`, `ferramentas/` |
 | 03 | Storyboard e timeline | **Aprovada:** compacta (3,3 s) como ponto de partida (2026-12-14) | `storyboard.md`, `capturas/03-*` |
-| 04 | Arquitetura e laboratório de motion | Entregue; aguardando aprovação | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
-| 05 | Formação e revelação do logotipo | Não iniciada | — |
+| 04 | Arquitetura e laboratório de motion | **Aprovada** (2026-12-14) | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
+| 05 | Formação e revelação do logotipo | Entregue; aguardando aprovação | `logo-formation.md`, `capturas/05-*`; código em `omega-site/frontend/src/intro/` |
 | 06 | Composições, padrões e transformações | Não iniciada | — |
 | 07 | Tipografia, ritmo e timeline final | Não iniciada | — |
 | 08 | Transição orgânica para a página inicial | Não iniciada | — |
@@ -27,20 +27,52 @@
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 04** (`architecture.md`): motor próprio sem GSAP, estrutura em `src/intro/`, laboratório em `/intro-lab` e a proteção contra exposição em produção.
-2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos).
+1. **Aprovação da etapa 05** (`logo-formation.md`), em especial a frente do nome vertical (§4.2). A de 31,4° do storyboard continua no laboratório (`?frente=barra`); voltar a ela é trocar uma constante.
+2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos). É o que resolve o desvio que sobra nas quinas de TECH (até 4 px no tamanho da fonte; ver `logo-formation.md`, §5).
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
-5. **Local da documentação:** a sugestão é manter `docs/brand-intro/` aqui enquanto a intro estiver no laboratório; o código do site aponta para cá.
-6. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular antes da etapa 05 ajuda a medir o risco 2 do storyboard (desempenho da abertura).
-7. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
+5. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular ajuda a medir o risco 2 do storyboard (desempenho da abertura) e a ver a formação na tela real.
+6. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
 
 ## Registro
+
+### 2026-12-14 · Etapa 05 — formação e revelação do logotipo
+
+- **Decisões recebidas:** etapa 04 aprovada ("pode seguir conforme recomendações"): arquitetura, laboratório e a documentação mantida neste repositório (era a pendência 5, resolvida).
+- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+  - Técnica: recortes (`clipPath`) e escala uniforme sobre as formas preenchidas do vetor. `stroke-dashoffset` foi descartado (não há traços na marca) e morphing também (deformaria a marca).
+  - Brilho sem tempo morto: o círculo só existe a partir do início do brilho e surge 1 unidade antes de encostar na pupila. A mordida passa de 1,145 s para 1,094 s.
+  - **Frente do nome vertical** no lugar da de 31,4°. A de 31,4° mostrava a quina de cima do M solta ao lado do olho por ~0,15 s. A comparação estava prevista no storyboard (risco 7), e a de 31,4° continua no laboratório.
+  - A frente do nome parte 1 unidade antes do M: parada na borda dele, deixava uma linha fraca de 1 px ao lado do olho.
+  - Alinhamento pela caixa, não pelo centro de massa. O cabeçalho do pouso também é alinhado pela caixa, e um ajuste óptico viraria um deslize lateral.
+- **Arquivos no `omega-site`** (branch `claude/charming-turing-ex4qfg`, commit `2500808`):
+  - alterados: `frontend/src/intro/motor.js`, `motor.test.js`, `cenas.js` (comentário), `PalcoIntro.jsx` (frente padrão), `frontend/src/paginas/IntroLab.jsx` (frente padrão no painel) e `frontend/scripts/intro-lab.mjs` (dois testes novos).
+- **Arquivos neste repositório:**
+  - `docs/brand-intro/logo-formation.md` (novo);
+  - `docs/brand-intro/ferramentas/formacao_05.cjs`, `fidelidade_05.py` e `fidelidade_05.cjs` (novos);
+  - `docs/brand-intro/capturas/05-formacao-desktop.webp`, `05-formacao-celular.webp`, `05-foco-pupila.webp`, `05-frente-nome-desktop.webp`, `05-frente-nome-celular.webp`, `05-fidelidade.webp`, `05-formacao-lenta-desktop.mp4` e `05-formacao-lenta-celular.mp4` (novos);
+  - `docs/brand-intro/storyboard.md` (nota na C4 e no risco 7), `architecture.md` (status aprovado; frente padrão no painel) e `progress.md`.
+- **Validação:**
+  - Fidelidade em escala 1:1 sobre o PNG original:
+    - olho IoU 0,989 e lockup IoU 0,985, com desvio de borda médio de 0,2 px;
+    - laboratório × vetor: IoU 0,9998;
+    - o desvio que sobra é do vetor provisório, nas quinas de TECH.
+  - A etapa 02 registrou o lockup com IoU 0,962 por meio pixel de convenção: o vetor foi medido nos centros dos pixels.
+  - `npm test`: 62 testes passam (5 novos).
+  - `npm run lab:testar`: 35 verificações passam. As quatro novas conferem que nada do nome nem do brilho aparece antes da hora; cada uma falha com o comportamento antigo.
+  - Build do site comparado com o da `main`: igual ao da etapa 04 (HTML e CSS idênticos; JS com 3 bytes a mais).
+- **Limitações:**
+  - vetor provisório;
+  - só Chromium sem tela;
+  - pouso e abertura não revisados nesta etapa.
+- **Próximo passo:** com a etapa 05 aprovada (e a frente do nome decidida), a etapa 06: composições, padrões e transformações.
+
+### 2026-12-14 · Etapa 04 — arquitetura e laboratório de motion
 
 ### 2026-12-14 · Etapa 04 — arquitetura e laboratório de motion
 
 - **Decisões recebidas:** etapa 03 aprovada ("prossegue conforme recomendação"): storyboard, compacta (3,3 s) como ponto de partida e autorização para criar o laboratório no `omega-site`, numa rota separada.
-- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+- **Decisões tomadas nesta etapa** (aprovadas em 2026-12-14):
   - Motor próprio, sem GSAP. GSAP 3.15.1 foi conferido (licença gratuita, Flip e CustomEase no pacote; ~42 KB com gzip), mas o movimento já é uma função pura do tempo. Como `estado(t)`, ele é determinístico, testável no Node e cabe em ~8 KB com gzip, com o vetor da marca.
   - O papel do Flip fica com a câmera: o pouso mede o logo real do cabeçalho e calcula o pivô.
   - SVG com `clipPath` (mais barato que `mask`) para a varredura, a frente do nome e o brilho.
@@ -157,9 +189,10 @@
 
 ## Rollback
 
-- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 04.
+- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 05.
 - **No `omega-site`:**
-  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, num commit;
+  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em dois commits (`101d367` da etapa 04 e `2500808` da etapa 05);
+  - para voltar só a frente do nome à de 31,4°, basta trocar `FRENTE_PADRAO` em `src/intro/motor.js`;
   - para desfazer, basta não juntar o branch ou apagá-lo;
   - a `main` e o site publicado não foram tocados.
 - **`marca.js`:** é gerado a partir de `vetor-provisorio/` por `ferramentas/exportar_marca.cjs`. Trocar o vetor é rodar o exportador de novo.

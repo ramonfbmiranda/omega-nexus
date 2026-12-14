@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 04 · Arquitetura e laboratório de motion
 
-**Status:** entregue, aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovado em 2026-12-14 ("pode seguir conforme recomendações") · **Data:** 2026-12-14
 **Escopo desta etapa:**
 - arquitetura da intro e um laboratório isolado no `omega-site`, na rota `/intro-lab`;
 - a rota só existe no `npm run dev` e no build de laboratório;
@@ -142,7 +142,7 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 | Cena C0–C6 | — | vai ao começo da cena |
 | Quadro Q0–Q11 | — | vai a um quadro-chave do storyboard |
 | Versão | — | compacta, expressiva ou reduzida (movimento reduzido) |
-| Frente do nome | — | barra a 31,4° ou reta (comparação do risco 7 do storyboard) |
+| Frente do nome | — | reta (padrão desde a etapa 05) ou barra a 31,4° (comparação do risco 7 do storyboard; ver `logo-formation.md`) |
 | Velocidade | — | 0,1× a 2× (risco 1: ver o pico de perto) |
 | Laço | — | toca sem parar |
 | Esconder | H | esconde o painel |
@@ -153,7 +153,7 @@ O `lab:testar` usa o Playwright, que não é dependência do site: se não estiv
 - `?versao=expressiva`;
 - `&t=1.2` (abre parado nesse ponto, para inspecionar um quadro sem tocar);
 - `&velocidade=0.25`;
-- `&frente=reta`;
+- `&frente=barra` (a frente de 31,4°);
 - `&laco=1`;
 - `&auto=0` (não toca sozinho);
 - `&painel=0`.
