@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 02 · Geometria e identidade em movimento
 
-**Status:** proposta, aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovada em 2026-12-14 · **Data:** 2026-12-14
 **Escopo desta etapa:**
 - inventário da marca;
 - vetor provisório (autorizado);

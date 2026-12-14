@@ -1,15 +1,15 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapa 01 aprovada (D2 · Abertura); etapa 02 entregue e **aguardando aprovação**. Nada foi implementado e o `omega-site` não foi alterado.
+**Estado atual:** etapas 01 e 02 aprovadas; etapa 03 (storyboard) entregue e **aguardando aprovação**. Nada foi implementado e o `omega-site` não foi alterado.
 
 ## Etapas
 
 | # | Etapa | Status | Artefato |
 |---|---|---|---|
 | 01 | Direção criativa | **Aprovada:** D2 · Abertura (2026-12-14) | `creative-direction.md` |
-| 02 | Geometria e identidade em movimento | Entregue; aguardando aprovação | `motion-language.md`, `vetor-provisorio/`, `ferramentas/` |
-| 03 | Storyboard e timeline | Não iniciada | `storyboard.md` |
+| 02 | Geometria e identidade em movimento | **Aprovada** (2026-12-14) | `motion-language.md`, `vetor-provisorio/`, `ferramentas/` |
+| 03 | Storyboard e timeline | Entregue; aguardando aprovação (recomendação: compacta, 3,3 s) | `storyboard.md`, `capturas/03-*` |
 | 04 | Arquitetura e laboratório de motion | Não iniciada (stack conhecida: React 19 + Vite 8 + Tailwind 4 + React Router 8, com pré-renderização) | `architecture.md` |
 | 05 | Formação e revelação do logotipo | Não iniciada | — |
 | 06 | Composições, padrões e transformações | Não iniciada | — |
@@ -27,13 +27,40 @@
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 02** (`motion-language.md` §8): o vetor provisório como base de trabalho, a regra dos dois olhos (§3), os invariantes e as variáveis (§5) e o `#0066FF` como azul de trabalho.
+1. **Aprovação da etapa 03** (`storyboard.md` §9): as cenas C0–C6, o foco da pupila em E2, as frentes de revelação a 46,6° e 31,4°, a compacta como ponto de partida e as premissas de movimento reduzido, pular e falha.
 2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos).
-3. **Azul oficial:** sem resposta. Hipótese de trabalho reversível: `#0066FF` (token do site e cabeçalho); a alternativa é ≈`#008CFF` (fundo dos originais).
+3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
 5. **Local da documentação:** decidir na etapa 04 se `docs/brand-intro/` vai para o `omega-site`, junto do código.
+6. **Autorização para alterar o `omega-site`:** a etapa 04 cria o laboratório lá (rota isolada, sem tocar na home).
 
 ## Registro
+
+### 2026-12-14 · Etapa 03 — storyboard e timeline
+
+- **Decisões recebidas:** etapa 02 aprovada ("prossegue"): vetor provisório como base, só o olho do logo, invariantes e variáveis, `#0066FF`.
+- **Decisões tomadas nesta etapa** (propostas, aguardando aprovação):
+  - Sete cenas: C0 palco, C1 corte, C2 recuo, C3 foco, C4 nome (clímax), C5 pouso, C6 abertura. Painéis e padrões ficaram de fora.
+  - O foco da pupila passou para E2 (o olho sozinho e grande), porque no tamanho do logo a pupila tem ~37 px e o foco seria invisível. É o único ajuste no conceito da D2.
+  - Toda mudança de escala é uma câmera só, com escala uniforme em torno de um pivô; os dois recuos pivotam praticamente na fenda.
+  - Frentes de revelação nos ângulos da marca: a varredura inicial é paralela à fenda (46,6°); a do nome, ao corte superior do entalhe (31,4°). A frente em X e a vertical foram testadas e descartadas.
+  - Duas versões com os mesmos estados: compacta (3,3 s, recomendada para começar o laboratório) e expressiva (4,85 s).
+- **Arquivos:**
+  - `docs/brand-intro/storyboard.md` (novo);
+  - `docs/brand-intro/capturas/03-quadros-desktop.webp`, `03-quadros-celular.webp`, `03-timeline.webp` (novos);
+  - `docs/brand-intro/capturas/03-animatico-compacta-desktop.mp4`, `03-animatico-expressiva-desktop.mp4`, `03-animatico-compacta-celular.mp4` (novos; animáticos de esboço, não a animação final);
+  - `docs/brand-intro/ferramentas/storyboard_03.cjs` e `storyboard_03_motor.js` (novos);
+  - `docs/brand-intro/progress.md`.
+  - O `omega-site` não foi alterado.
+- **Validação:**
+  - Quadros-chave renderizados do vetor provisório no Chromium, em 1440×900 e 390×844, com a abertura sobre as capturas reais da home.
+  - Animáticos conferidos por folhas de contato (um quadro a cada 3 ou 4): sem saltos nem quadros vazios fora do C0.
+  - Velocidades medidas no motor: pico do recuo de 15–17% de escala por quadro na compacta e 11–12% na expressiva, a 60 quadros/s.
+  - O gerador foi rodado de novo e reproduziu pranchas, linha do tempo e animáticos byte a byte.
+- **Limitações:**
+  - O animático usa a home como captura parada e não mede desempenho.
+  - Tempos e curvas são iniciais e vão ser validados no laboratório (etapa 04).
+- **Próximo passo:** com a etapa 03 aprovada, a etapa 04 (arquitetura e laboratório de motion, no `omega-site`, que precisa de autorização para ser alterado).
 
 ### 2026-12-14 · Etapa 02 — geometria e identidade em movimento
 
@@ -95,4 +122,4 @@
 
 ## Rollback
 
-Até aqui, apenas documentação, ferramentas e o vetor provisório foram adicionados em `docs/brand-intro/`, além do `.gitignore` deste repositório. Para desfazer, basta reverter os commits das etapas 01 e 02; para descartar só o vetor, apague `vetor-provisorio/` (nada fora da documentação depende dele). O `omega-site` não foi tocado.
+Até aqui, apenas documentação, ferramentas, o vetor provisório e os animáticos de esboço foram adicionados em `docs/brand-intro/`, além do `.gitignore` deste repositório. Para desfazer, basta reverter os commits das etapas 01 a 03; para descartar só o vetor, apague `vetor-provisorio/` (nada fora da documentação depende dele). O `omega-site` não foi tocado.

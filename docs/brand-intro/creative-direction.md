@@ -1,6 +1,6 @@
 # Brand Intro Omega Tech — 01 · Direção criativa
 
-**Status:** proposta revisada (v2), aguardando aprovação do usuário · **Data:** 2026-12-14
+**Status:** aprovada em 2026-12-14 (D2 · Abertura, com o foco da pupila da D1) · **Data:** 2026-12-14
 **Escopo desta etapa:** análise e decisão. Nenhum código, nenhum ativo e nenhuma alteração no site.
 
 **Histórico:**
