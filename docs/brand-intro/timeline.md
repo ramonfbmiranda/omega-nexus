@@ -243,17 +243,24 @@ python <omega-nexus>/docs/brand-intro/ferramentas/ritmo_07.py <omega-site> <saí
 node <omega-nexus>/docs/brand-intro/ferramentas/painel_07.cjs http://127.0.0.1:5173 <saída>/lab.png 1.75
 ```
 
-**Prévia fora do `omega-site`** (pendência 9 de `progress.md`): o laboratório em `nexus.omegadevelopment.com.br`, num Worker do Cloudflare só de arquivos estáticos (`previa/wrangler.jsonc`), com `noindex` em tudo e a raiz levando a `/intro-lab`.
+**Prévia fora do site** (pendência 9 de `progress.md`): o laboratório em `nexus.omegadevelopment.com.br`, num Worker do Cloudflare separado do site (`omega-nexus-previa`), só de arquivos estáticos, com `noindex` em tudo e a raiz levando a `/intro-lab`. O build e a configuração ficam no branch do laboratório no `omega-site` (privado): `npm run lab:previa` gera `dist-previa/`, e `wrangler.previa.jsonc` publica. Assim o build não sai do repositório privado.
+
+Publicação pelo GitHub (Workers Builds), num Worker `omega-nexus-previa` ligado ao `omega-site`:
+- branch: `claude/charming-turing-ex4qfg`; pasta raiz: `frontend`;
+- build: `npm run lab:previa`;
+- deploy: `npx wrangler@4 deploy --config wrangler.previa.jsonc`;
+- domínio: `nexus.omegadevelopment.com.br`, em Settings > Domains & Routes (uma vez).
 
 ```sh
-cd <omega-nexus>/docs/brand-intro/previa
-python ../ferramentas/montar_previa_07.py <omega-site> ./dist /   # build de laboratório para o domínio próprio
-npx wrangler@4 dev                                                # conferir localmente
-npx wrangler@4 deploy                                             # publicar (precisa de um token do Cloudflare)
-node ../ferramentas/previa_07.cjs https://nexus.omegadevelopment.com.br /
+# no omega-site/frontend: montar e conferir localmente
+npm run lab:previa
+npx wrangler@4 dev --config wrangler.previa.jsonc
+node <omega-nexus>/docs/brand-intro/ferramentas/previa_07.cjs http://127.0.0.1:8787 /
+# depois de publicado
+node <omega-nexus>/docs/brand-intro/ferramentas/previa_07.cjs https://nexus.omegadevelopment.com.br /
 ```
 
-O `previa_07.cjs` confere, no desktop e no celular: o laboratório abre, o logo do cabeçalho carrega e é medido, a página pede para não ser indexada (também no cabeçalho HTTP), a intro toca até o fim, nenhum pedido dá erro e a raiz leva ao laboratório. O mesmo script monta e confere a prévia numa subpasta de outro site estático (`montar_previa_07.py <omega-site> <saída>`, sem o `/`); nesse caso, também confere que a página inicial do site anfitrião não carrega nada da subpasta. Para tirar a prévia do ar: `npx wrangler@4 delete` na pasta `previa/`.
+O `previa_07.cjs` confere, no desktop e no celular: o laboratório abre, o logo do cabeçalho carrega e é medido, a página pede para não ser indexada (também no cabeçalho HTTP), a intro toca até o fim, nenhum pedido dá erro e a raiz leva ao laboratório. Para uma subpasta de outro site estático, `ferramentas/montar_previa_07.py <omega-site> <saída>` monta o pacote com os caminhos das imagens ajustados, e o mesmo `previa_07.cjs` (com a subpasta) confere também que a página inicial do site anfitrião não carrega nada dela. Para tirar a prévia do ar: apagar o Worker `omega-nexus-previa` no painel do Cloudflare.
 
 No laboratório:
 - `/intro-lab?t=1.7&auto=0` e `/intro-lab?tempos=storyboard&t=1.7&auto=0` mostram o mesmo instante com os dois tempos do nome;

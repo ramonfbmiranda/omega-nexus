@@ -9,7 +9,8 @@ Uso:
   - deixa só as imagens que a página usa (sem vídeos, equipe, og nem arquivos da raiz do site);
   - acrescenta noindex no index.html (o laboratório também o acrescenta ao abrir);
   - num domínio próprio, grava _headers (noindex em tudo) e _redirects (/ vai para /intro-lab),
-    que o Cloudflare (Workers com arquivos estáticos) lê; o Worker fica em previa/wrangler.jsonc.
+    que o Cloudflare (Workers com arquivos estáticos) lê. É o mesmo que o "npm run lab:previa" do
+    omega-site faz; o Worker da prévia fica lá, em frontend/wrangler.previa.jsonc.
 Numa subpasta, o resultado é <saida>/<subpasta>/, para copiar como está para a raiz do outro site.
 Conferir depois com: node previa_07.cjs <url-do-site> [subpasta, ou "/" para o domínio próprio]
 """
