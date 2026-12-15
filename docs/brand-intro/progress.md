@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 a 06 aprovadas; etapa 07 (ritmo e timeline final) entregue e **aguardando aprovação**, com duas decisões a confirmar: o ajuste do tempo do nome e a duração (compacta, 3,3 s, recomendada). O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram.
+**Estado atual:** etapas 01 a 06 aprovadas; etapa 07 (ritmo e timeline final) entregue e **aguardando aprovação**, com duas decisões a confirmar: o ajuste do tempo do nome e a duração (compacta, 3,3 s, recomendada). O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram. A pedido do usuário, a integração na home (etapa 08) fica para depois: antes, a intro vai ser conferida numa prévia em `sylvanapsicologa.omegadevelopment.com.br/intro-lab/`, que está pronta mas ainda não publicada (pendência 9).
 
 ## Etapas
 
@@ -35,6 +35,7 @@
 6. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
 7. **Primeiro quadro longo** (etapa 08): o primeiro desenho do palco leva até ~130 ms com a CPU 4× mais lenta. A tela ainda é azul lisa, então não se vê, mas atrasa a largada (`compositions.md`, §7).
 8. **Pouso e abertura se sobrepõem** (etapa 08): a abertura começa quando ainda falta 15–20% do caminho do logo até o cabeçalho. Não disputa a atenção no laboratório, mas é a ligação com a home real e vai ser revista lá (`timeline.md`, §4).
+9. **Prévia no domínio da Sylvana** (pedido do usuário em 2026-12-15: conferir a intro nesse domínio antes de levá-la ao `omega-site`). O pacote está pronto e testado: o build de laboratório na subpasta `/intro-lab/` do site estático `Psicologa-Sylvana-Botelho` (GitHub Pages), sem alterar nenhum arquivo do site dela e com `noindex`. O commit está preparado num branch local, mas o push foi recusado: o Claude não tem acesso de escrita a esse repositório. Falta liberar o acesso (Claude GitHub App no repositório ou reconectar o GitHub no claude.ai) e enviar o commit para a `main` dele, que é o que publica. O repositório é público: o pacote (código minificado do laboratório e a home do `omega-site`) fica no histórico dele.
 
 ## Registro
 

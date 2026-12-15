@@ -243,6 +243,17 @@ python <omega-nexus>/docs/brand-intro/ferramentas/ritmo_07.py <omega-site> <saí
 node <omega-nexus>/docs/brand-intro/ferramentas/painel_07.cjs http://127.0.0.1:5173 <saída>/lab.png 1.75
 ```
 
+**Prévia fora do `omega-site`** (pendência 9 de `progress.md`): o laboratório numa subpasta de outro site estático, sem tocar nos arquivos dele.
+
+```sh
+# build de laboratório com a base /intro-lab/, caminhos das imagens ajustados e noindex
+python <omega-nexus>/docs/brand-intro/ferramentas/montar_previa_07.py <omega-site> <saída>
+# copiar <saída>/intro-lab/ para a raiz do outro site e, publicado ou servido localmente:
+node <omega-nexus>/docs/brand-intro/ferramentas/previa_07.cjs https://<domínio>
+```
+
+O `previa_07.cjs` confere, no desktop e no celular: o laboratório abre na subpasta, o logo do cabeçalho carrega e é medido, a página pede para não ser indexada, a intro toca até o fim, nenhum pedido dá erro e a página inicial do site anfitrião não carrega nada da subpasta.
+
 No laboratório:
 - `/intro-lab?t=1.7&auto=0` e `/intro-lab?tempos=storyboard&t=1.7&auto=0` mostram o mesmo instante com os dois tempos do nome;
 - `/intro-lab?versao=expressiva` toca a expressiva;
