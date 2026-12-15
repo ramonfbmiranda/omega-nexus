@@ -1,0 +1,19 @@
+// Prévia do laboratório da Brand Intro em nexus.omegadevelopment.com.br (Cloudflare Workers com
+// arquivos estáticos, sem código). Só para conferência: tudo sai com noindex (_headers) e a raiz
+// leva ao laboratório (_redirects). Não é o site da Omega Tech, que continua no omega-site.
+//
+// Montar e publicar (ver docs/brand-intro/timeline.md, §11):
+//   python ../ferramentas/montar_previa_07.py <omega-site> ./dist /
+//   npx wrangler@4 deploy            (com um token do Cloudflare)
+// Tirar do ar: npx wrangler@4 delete (apaga o Worker e o domínio dele).
+{
+  "name": "omega-nexus-previa",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/",
+    // o React Router resolve /intro-lab no navegador: endereço sem arquivo recebe o index.html
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "nexus.omegadevelopment.com.br", "custom_domain": true }],
+  "workers_dev": false
+}

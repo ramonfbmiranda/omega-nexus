@@ -243,16 +243,17 @@ python <omega-nexus>/docs/brand-intro/ferramentas/ritmo_07.py <omega-site> <saí
 node <omega-nexus>/docs/brand-intro/ferramentas/painel_07.cjs http://127.0.0.1:5173 <saída>/lab.png 1.75
 ```
 
-**Prévia fora do `omega-site`** (pendência 9 de `progress.md`): o laboratório numa subpasta de outro site estático, sem tocar nos arquivos dele.
+**Prévia fora do `omega-site`** (pendência 9 de `progress.md`): o laboratório em `nexus.omegadevelopment.com.br`, num Worker do Cloudflare só de arquivos estáticos (`previa/wrangler.jsonc`), com `noindex` em tudo e a raiz levando a `/intro-lab`.
 
 ```sh
-# build de laboratório com a base /intro-lab/, caminhos das imagens ajustados e noindex
-python <omega-nexus>/docs/brand-intro/ferramentas/montar_previa_07.py <omega-site> <saída>
-# copiar <saída>/intro-lab/ para a raiz do outro site e, publicado ou servido localmente:
-node <omega-nexus>/docs/brand-intro/ferramentas/previa_07.cjs https://<domínio>
+cd <omega-nexus>/docs/brand-intro/previa
+python ../ferramentas/montar_previa_07.py <omega-site> ./dist /   # build de laboratório para o domínio próprio
+npx wrangler@4 dev                                                # conferir localmente
+npx wrangler@4 deploy                                             # publicar (precisa de um token do Cloudflare)
+node ../ferramentas/previa_07.cjs https://nexus.omegadevelopment.com.br /
 ```
 
-O `previa_07.cjs` confere, no desktop e no celular: o laboratório abre na subpasta, o logo do cabeçalho carrega e é medido, a página pede para não ser indexada, a intro toca até o fim, nenhum pedido dá erro e a página inicial do site anfitrião não carrega nada da subpasta.
+O `previa_07.cjs` confere, no desktop e no celular: o laboratório abre, o logo do cabeçalho carrega e é medido, a página pede para não ser indexada (também no cabeçalho HTTP), a intro toca até o fim, nenhum pedido dá erro e a raiz leva ao laboratório. O mesmo script monta e confere a prévia numa subpasta de outro site estático (`montar_previa_07.py <omega-site> <saída>`, sem o `/`); nesse caso, também confere que a página inicial do site anfitrião não carrega nada da subpasta. Para tirar a prévia do ar: `npx wrangler@4 delete` na pasta `previa/`.
 
 No laboratório:
 - `/intro-lab?t=1.7&auto=0` e `/intro-lab?tempos=storyboard&t=1.7&auto=0` mostram o mesmo instante com os dois tempos do nome;

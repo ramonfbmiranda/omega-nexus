@@ -4,3 +4,7 @@ docs/brand-intro/reference/
 
 # Cache do Python gerado pelas ferramentas.
 __pycache__/
+
+# Prévia da intro: o build sai do omega-site (privado) e não é versionado aqui.
+docs/brand-intro/previa/dist/
+docs/brand-intro/previa/.wrangler/
