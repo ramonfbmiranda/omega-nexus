@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
-**Última atualização:** 2026-12-14
-**Estado atual:** etapas 01 a 06 aprovadas; etapa 07 (ritmo e timeline final) entregue e **aguardando aprovação**, com duas decisões a confirmar: o ajuste do tempo do nome e a duração (compacta, 3,3 s, recomendada). O laboratório está no `omega-site`, só no branch `claude/charming-turing-ex4qfg`; a home, a `main` e o site publicado não mudaram. A pedido do usuário, a integração na home (etapa 08) fica para depois: antes, a intro vai ser conferida numa prévia em `nexus.omegadevelopment.com.br`, um Worker do Cloudflare só para isso, que está pronta e testada mas ainda não publicada (pendência 9).
+**Última atualização:** 2026-12-15
+**Estado atual:** etapas 01 a 07 aprovadas. A intro (compacta, 3,3 s) está **integrada à home e na `main` do `omega-site`** (etapa 08, commit `479cb2a`), a pedido do usuário. **Ainda não está no ar:** a publicação é manual, e esta sessão não alcança o Cloudflare (pendência 1). A etapa 09 está em parte feita (`qa.md`); a 10 não começou.
 
 ## Etapas
 
@@ -13,31 +13,56 @@
 | 04 | Arquitetura e laboratório de motion | **Aprovada** (2026-12-14) | `architecture.md`, `capturas/04-*`; código em `omega-site/frontend/src/intro/` |
 | 05 | Formação e revelação do logotipo | **Aprovada:** frente do nome vertical (2026-12-14) | `logo-formation.md`, `capturas/05-*`; código em `omega-site/frontend/src/intro/` |
 | 06 | Composições, padrões e transformações | **Aprovada:** E3 pela área da tela (2026-12-14) | `compositions.md`, `capturas/06-*`; código em `omega-site/frontend/src/intro/` |
-| 07 | Tipografia, ritmo e timeline final | Entregue; aguardando aprovação | `timeline.md`, `capturas/07-*`; código em `omega-site/frontend/src/intro/` |
-| 08 | Transição orgânica para a página inicial | Não iniciada | — |
-| 09 | Refinamento visual e testes | Não iniciada | `qa.md` |
+| 07 | Tipografia, ritmo e timeline final | **Aprovada:** compacta, 3,3 s, com o novo tempo do nome (2026-12-15) | `timeline.md`, `capturas/07-*`; código em `omega-site/frontend/src/intro/` |
+| 08 | Transição orgânica para a página inicial | **Feita e na `main`** a pedido do usuário; não publicada (2026-12-15) | `entrada.md`; código em `omega-site/frontend/src/intro/` |
+| 09 | Refinamento visual e testes | Em parte: testes automáticos no build real; faltam navegadores, celular de verdade e o site publicado | `qa.md` |
 | 10 | Finalização e possibilidade de reuso | Não iniciada | — |
 
 ## Onde está cada coisa
 
-- **Site:** repositório `ramonfbmiranda/omega-site` (privado), pasta `frontend/`. A implementação acontece lá, no branch `claude/charming-turing-ex4qfg`: motor e palco em `src/intro/`, laboratório em `/intro-lab` (só no desenvolvimento e no build de laboratório).
+- **Site:** repositório `ramonfbmiranda/omega-site` (privado), pasta `frontend/`, na `main` desde a etapa 08 (o trabalho segue no branch `claude/charming-turing-ex4qfg`). Motor, palco e entrada em `src/intro/`; laboratório em `/intro-lab` (só no desenvolvimento e no build de laboratório).
 - **Marca:** `omega-site/marca/`, só em PNG. Os originais sobre fundo azul estão em `marca/originais/`.
 - **Documentação da intro:** `omega-nexus/docs/brand-intro/` (este repositório).
 - **Referência da Atlas:** só local, em `docs/brand-intro/reference/` (ignorada pelo git, porque o repositório é público).
 
 ## Pendências abertas
 
-1. **Aprovação da etapa 07** (`timeline.md`): o novo tempo do nome (§3) e a duração. A recomendação é a compacta, de 3,3 s (§6). Os tempos do storyboard continuam no laboratório (`?tempos=storyboard`), e voltar a eles é trocar os tempos e a curva do nome em `cenas.js` (`timeline.md`, §12).
+1. **Publicar.** A `main` do `omega-site` já tem a intro, mas o site no ar só muda com um deploy, e esta sessão não alcança a API do Cloudflare. Há dois caminhos (`omega-site/docs/deploy.md`):
+   - ligar o Worker `omega-site` ao GitHub no painel do Cloudflare (Workers Builds), uma vez: daí em diante, cada push na `main` publica sozinho;
+   - ou, num computador, `npm run build` e `npx wrangler deploy` na pasta `frontend/` da `main`.
+
+   Depois, conferir em `https://omegadevelopment.com.br/?intro=1`, num celular de verdade.
 2. **Arquivo vetorial original** da marca: quando existir, substitui `vetor-provisorio/` sem mudar a coreografia (os ids são os mesmos). É o que resolve o desvio que sobra nas quinas de TECH (até 4 px no tamanho da fonte; ver `logo-formation.md`, §5).
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
-4. **Cabeçalho em SVG** (etapa 08): precisa de autorização, porque altera um arquivo da home.
-5. **Teste num celular de verdade:** o laboratório só foi testado no Chromium sem tela. Abrir o `lab:preview -- --host` num celular ajuda a medir o risco 2 do storyboard (desempenho da abertura) e a ver a formação na tela real.
-6. **Juntar o branch do `omega-site`:** nada foi para a `main`. Juntar só com autorização (o laboratório não aparece no site publicado, mas o código passa a estar na `main`).
-7. **Primeiro quadro longo** (etapa 08): o primeiro desenho do palco leva até ~130 ms com a CPU 4× mais lenta. A tela ainda é azul lisa, então não se vê, mas atrasa a largada (`compositions.md`, §7).
-8. **Pouso e abertura se sobrepõem** (etapa 08): a abertura começa quando ainda falta 15–20% do caminho do logo até o cabeçalho. Não disputa a atenção no laboratório, mas é a ligação com a home real e vai ser revista lá (`timeline.md`, §4).
-9. **Prévia em `nexus.omegadevelopment.com.br`** (pedidos do usuário em 2026-12-15: conferir a intro fora do `omega-site` antes de levá-la à home; primeiro no domínio do site da Sylvana, depois num subdomínio próprio no Cloudflare). Um Worker separado do site, `omega-nexus-previa`, só de arquivos estáticos: a raiz leva a `/intro-lab` e tudo sai com `noindex`. O build (`npm run lab:previa`) e a configuração (`wrangler.previa.jsonc`) estão no branch do laboratório no `omega-site` (`c7b5b62`). Foi testado localmente com o `wrangler dev` e num build limpo, como o do Cloudflare. Esta sessão não alcança a API do Cloudflare, então a publicação vai pelo GitHub: falta criar no painel do Cloudflare o Worker ligado ao `omega-site` (Workers Builds) e ligar o domínio (`timeline.md`, §11). O build não vai para o `omega-nexus`, que é público. A tentativa no domínio da Sylvana não publicou nada: o push foi recusado por falta de acesso ao repositório dela, e o site dela não mudou.
+4. **Cabeçalho em SVG** (opcional): o PNG foi mantido para não alterar a home; a diferença no pouso é de ~0,3 px (`entrada.md`, §7). Trocar precisa de autorização.
+5. **Navegadores e celular de verdade** (etapa 09): Safari, Firefox, um celular e um leitor de tela não foram testados (`qa.md`, §3).
+6. **Etapa 10** (finalização e reuso): separar o motor reutilizável do que é da Omega, os pontos de extensão para a PragmaSoft e o resumo final.
+7. **Prévia em `nexus.omegadevelopment.com.br`:** dispensada. O usuário preferiu publicar direto no `omega-site`. O build da prévia (`npm run lab:previa`, `wrangler.previa.jsonc`, `c7b5b62`) ficou no `omega-site` e pode ser usado ou removido. Nada foi publicado no domínio da Sylvana.
 
 ## Registro
+
+### 2026-12-15 · Etapas 07 (aprovação) e 08 — entrada no site
+
+- **Decisões recebidas:**
+  - o usuário pediu para ver a animação como estava, sem dificuldade. Recebeu dois vídeos da compacta em tempo real (computador e celular);
+  - em seguida, pediu: "pode jogar direto no omega-site e botar no ar então". Isso aprova a etapa 07 como está (compacta, 3,3 s, com o novo tempo do nome), autoriza a integração na home e a ida para a `main`, e dispensa a prévia em `nexus` (pendência 7).
+- **Feito (etapa 08):**
+  - a intro na entrada pela home, uma vez por sessão;
+  - capa no HTML antes do primeiro desenho, com prazo de 2 s;
+  - página inerte por baixo, pular (botão, Esc), movimento reduzido;
+  - saída limpa no fim, ao pular, numa falha ou com quadros travados;
+  - `?intro=1`, `?intro=0` e `VITE_INTRO=0`.
+
+  Tudo em `entrada.md`. As cenas e os tempos não mudaram.
+- **Arquivos no `omega-site`:** commit `479cb2a`, no branch e na `main` (avanço direto, sem merge: a `main` não tinha nada novo). A lista está em `entrada.md`, §6.
+- **Arquivos neste repositório:** `entrada.md` e `qa.md` (novos), `architecture.md` (§5 e §6) e `progress.md`.
+- **Validação** (detalhes em `qa.md`):
+  - `npm test`: 76 testes passam (7 novos);
+  - `npm run intro:testar`: 120 verificações no build real, servido pelo `wrangler dev`, em 3 telas;
+  - `npm run lab:testar`: 53 verificações passam;
+  - build limpo, como o da Cloudflare: `dist/` idêntico ao testado, e o `wrangler deploy --dry-run` passa.
+- **Não publicado:** o push na `main` não disparou nenhum build no Cloudflare. O Worker `omega-site` não está ligado ao GitHub, e o deploy é manual (pendência 1).
+- **Próximo passo:** publicar (pendência 1) e conferir no celular. Depois, o resto da etapa 09 e a etapa 10.
 
 ### 2026-12-14 · Etapa 07 — tipografia, ritmo e timeline final
 
@@ -244,12 +269,14 @@
 
 ## Rollback
 
-- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits das etapas 01 a 07.
-- **No `omega-site`:**
-  - o laboratório está só no branch `claude/charming-turing-ex4qfg`, em quatro commits (`101d367` da etapa 04, `2500808` da etapa 05, `e66538b` da etapa 06 e `b9ad305` da etapa 07);
-  - para voltar só a frente do nome à de 31,4°, basta trocar `FRENTE_PADRAO` em `src/intro/motor.js`;
-  - para voltar só a escala E3 à regra do storyboard, basta trocar `REGRA_E3_PADRAO` para `'largura'` no mesmo arquivo;
-  - para voltar só o nome aos tempos do storyboard, basta usar em `src/intro/cenas.js` os valores de `TEMPOS_STORYBOARD` (`timeline.md`, §12);
-  - para desfazer, basta não juntar o branch ou apagá-lo;
-  - a `main` e o site publicado não foram tocados.
+- **Neste repositório:** só documentação, ferramentas, o vetor provisório, capturas e animáticos em `docs/brand-intro/`, além do `.gitignore`. Para desfazer, basta reverter os commits.
+- **No `omega-site`** (tudo na `main` desde 2026-12-15):
+  - **desligar a intro sem mexer no código:** publicar um build com `VITE_INTRO=0` (`entrada.md`, §5);
+  - **tirar a entrada da home:** reverter `479cb2a` e publicar. O laboratório continua;
+  - **tirar tudo:** reverter também `c7b5b62` (prévia), `b9ad305` (07), `e66538b` (06), `2500808` (05) e `101d367` (04);
+  - **ajustes finos:**
+    - para voltar a frente do nome à de 31,4°, troque `FRENTE_PADRAO` em `src/intro/motor.js`;
+    - para voltar a escala E3 à regra do storyboard, troque `REGRA_E3_PADRAO` para `'largura'` no mesmo arquivo;
+    - para voltar o nome aos tempos do storyboard, use os valores de `TEMPOS_STORYBOARD` em `src/intro/cenas.js` (`timeline.md`, §12).
+  - Nada disso muda o site no ar até o próximo deploy.
 - **`marca.js`:** é gerado a partir de `vetor-provisorio/` por `ferramentas/exportar_marca.cjs`. Trocar o vetor é rodar o exportador de novo.

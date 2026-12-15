@@ -173,6 +173,8 @@ node docs/brand-intro/ferramentas/capturar_lab_04.cjs <saída> http://localhost:
 
 ## 5. Proteção contra exposição em produção
 
+> **Desde a etapa 08** (`entrada.md`), o motor, a marca e o palco entram no pacote do site, porque a intro toca na home. O laboratório continua fora: o que segue abaixo vale para ele. A comparação com a `main` desta seção é da etapa 04; o custo da entrada está em `qa.md`.
+
 - **A rota só existe no desenvolvimento e no build de laboratório.**
   - A condição `import.meta.env.DEV || import.meta.env.MODE === 'lab'` é constante na compilação.
   - No build do site ela é falsa, e o laboratório, o motor e a marca nem entram no pacote: não há arquivo novo em `dist/`.
@@ -207,10 +209,11 @@ node docs/brand-intro/ferramentas/capturar_lab_04.cjs <saída> http://localhost:
 
 **Movimento reduzido:** a versão `reduzida` (lockup parado por 0,6 s e saída por opacidade em 0,3 s) já existe. O laboratório a escolhe sozinho quando o sistema pede movimento reduzido.
 
-**Fica para a etapa 08** (entrada real):
-- quando a intro roda: uma vez por sessão e flag de ativação;
-- palco no HTML antes do JavaScript, com o tempo limite de ~1 s;
-- `inert` na página por baixo e devolução do foco.
+**Na entrada real** (etapa 08, `entrada.md`):
+- quando a intro roda: uma vez por sessão, com a chave `VITE_INTRO`;
+- capa no HTML antes do JavaScript, com prazo de 2 s;
+- `inert` na página por baixo e devolução do foco;
+- `antesDeMedir` (a capa sai logo antes da medida) e falha no meio do desenho encerrando o palco.
 
 ## 7. Telas
 
