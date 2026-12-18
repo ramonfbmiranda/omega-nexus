@@ -92,6 +92,14 @@ omega-site/frontend/
 .gitignore                   dist-lab/
 ```
 
+**Desde 2026-12-18 (etapa 10, em parte):**
+- o ciclo de vida do palco está em `Palco.jsx`, sem marca;
+- `PalcoIntro.jsx` é só o adaptador da Omega (medir, planejar, quadro, observar, desenho);
+- as curvas genéricas estão em `curvas.js`;
+- a PragmaSoft usa o mesmo palco, em `src/intro/pragmasoft/`, com o laboratório em `/intro-lab/pragmasoft`.
+
+Ver `pragmasoft.md`, §2.
+
 **Caminho de um quadro:**
 
 ```

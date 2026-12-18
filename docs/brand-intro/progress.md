@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
-**Última atualização:** 2026-12-15
-**Estado atual:** etapas 01 a 07 aprovadas. A intro (compacta, 3,3 s) está **integrada à home e na `main` do `omega-site`** (etapa 08, commit `479cb2a`), a pedido do usuário. **Ainda não está no ar:** a publicação é manual, e esta sessão não alcança o Cloudflare (pendência 1). A etapa 09 está em parte feita (`qa.md`); a 10 não começou.
+**Última atualização:** 2026-12-18
+**Estado atual:** etapas 01 a 07 aprovadas. A intro (compacta, 3,3 s) está **integrada à home e na `main` do `omega-site`** (etapa 08, commit `479cb2a`), a pedido do usuário. **Ainda não está no ar:** a publicação é manual, e esta sessão não alcança o Cloudflare (pendência 1). A etapa 09 está em parte feita (`qa.md`). Da 10, o motor já está separado da marca, e há uma intro da PragmaSoft no laboratório, a pedido do usuário (`pragmasoft.md`), à espera da avaliação dele.
 
 ## Etapas
 
@@ -16,7 +16,7 @@
 | 07 | Tipografia, ritmo e timeline final | **Aprovada:** compacta, 3,3 s, com o novo tempo do nome (2026-12-15) | `timeline.md`, `capturas/07-*`; código em `omega-site/frontend/src/intro/` |
 | 08 | Transição orgânica para a página inicial | **Feita e na `main`** a pedido do usuário; não publicada (2026-12-15) | `entrada.md`; código em `omega-site/frontend/src/intro/` |
 | 09 | Refinamento visual e testes | Em parte: testes automáticos no build real; faltam navegadores, celular de verdade e o site publicado | `qa.md` |
-| 10 | Finalização e possibilidade de reuso | Não iniciada | — |
+| 10 | Finalização e possibilidade de reuso | Em parte: palco genérico separado da marca; intro PragmaSoft no laboratório a pedido do usuário (2026-12-18) | `pragmasoft.md`; código em `omega-site/frontend/src/intro/` (branch) |
 
 ## Onde está cada coisa
 
@@ -36,10 +36,38 @@
 3. **Azul oficial:** `#0066FF` foi aprovado como azul de trabalho (etapa 02), mas a cor oficial segue sem manual; a alternativa é ≈`#008CFF` (fundo dos originais). Trocar é uma variável única.
 4. **Cabeçalho em SVG** (opcional): o PNG foi mantido para não alterar a home; a diferença no pouso é de ~0,3 px (`entrada.md`, §7). Trocar precisa de autorização.
 5. **Navegadores e celular de verdade** (etapa 09): Safari, Firefox, um celular e um leitor de tela não foram testados (`qa.md`, §3).
-6. **Etapa 10** (finalização e reuso): separar o motor reutilizável do que é da Omega, os pontos de extensão para a PragmaSoft e o resumo final.
+6. **Etapa 10** (finalização e reuso): o palco genérico já existe (`pragmasoft.md`, §2). Falta tirar da Omega a entrada no site e o laboratório, e escrever o resumo final.
 7. **Prévia em `nexus.omegadevelopment.com.br`:** dispensada. O usuário preferiu publicar direto no `omega-site`. O build da prévia (`npm run lab:previa`, `wrangler.previa.jsonc`, `c7b5b62`) ficou no `omega-site` e pode ser usado ou removido. Nada foi publicado no domínio da Sylvana.
+8. **Intro PragmaSoft** (`pragmasoft.md`, §8):
+   - a avaliação do usuário (vídeos enviados);
+   - o vetor oficial do logo;
+   - o código ou repositório do `pragmasoft.com.br`, para levar a intro ao site de verdade.
+
+   Hoje ela só existe no laboratório do `omega-site`, no branch.
 
 ## Registro
+
+### 2026-12-18 · Etapa 10 (em parte) — palco genérico e intro PragmaSoft
+
+- **Pedido:** "a versão do SITE faz uma pra PragmaSoft também só que com uns 3/4 segundos".
+  - A sessão não alcança `pragmasoft.com.br`, e o usuário recusou liberar o acesso.
+  - Mandou duas capturas de tela (a home no celular e o logo) e disse: "usa isso de referência, o resto é ctg".
+- **Feito:**
+  - o ciclo de vida saiu do palco da Omega para um palco genérico, que recebe a marca como um objeto. A Omega ficou igual;
+  - a marca PragmaSoft provisória: o símbolo traçado em 5 facetas e o nome em Manrope 700;
+  - a intro PragmaSoft de 3,45 s: o "P" se monta como uma fita dobrada, o nome sai de trás do símbolo, o logo pousa no cabeçalho e o palco recolhe para dentro dele;
+  - uma página de referência montada da captura, e a rota `/intro-lab/pragmasoft`, só no laboratório.
+
+  Tudo em `pragmasoft.md`.
+- **Arquivos no `omega-site`:** commits `92c3a26` (palco genérico) e `cb22dc4` (PragmaSoft), no branch `claude/charming-turing-ex4qfg`. A `main` não mudou: continua em `479cb2a`.
+- **Arquivos neste repositório:** `pragmasoft.md` (novo), `architecture.md` (§3) e `progress.md`.
+- **Validação:**
+  - `npm test`: 90 testes (14 novos);
+  - PragmaSoft no navegador, em tempo real: 12 verificações em desktop, celular e movimento reduzido;
+  - Omega depois da separação: `lab:testar` e `intro:testar` (120 verificações no build real), tudo certo;
+  - o build do site não tem nada da PragmaSoft.
+- **Enviado ao usuário:** vídeos da intro PragmaSoft, no celular e no desktop. As capturas e os vídeos não estão neste repositório (público).
+- **Próximo passo:** a avaliação do usuário. Para levar a um site, faltam o vetor oficial e o código do `pragmasoft.com.br` (pendência 8). A pendência 1 (publicar a Omega) continua aberta.
 
 ### 2026-12-15 · Etapas 07 (aprovação) e 08 — entrada no site
 
