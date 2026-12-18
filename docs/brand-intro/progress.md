@@ -1,7 +1,7 @@
 # Brand Intro Omega Tech — Progresso
 
 **Última atualização:** 2026-12-18
-**Estado atual:** etapas 01 a 07 aprovadas. A intro (compacta, 3,3 s) está **integrada à home e na `main` do `omega-site`** (etapa 08, commit `479cb2a`), a pedido do usuário. **Ainda não está no ar:** a publicação é manual, e esta sessão não alcança o Cloudflare (pendência 1). A etapa 09 está em parte feita (`qa.md`). Da 10, o motor já está separado da marca, e há uma intro da PragmaSoft no laboratório, a pedido do usuário (`pragmasoft.md`), à espera da avaliação dele.
+**Estado atual:** etapas 01 a 07 aprovadas. A intro (compacta, 3,3 s) está **integrada à home e na `main` do `omega-site`** (etapa 08, commit `479cb2a`), a pedido do usuário. **Ainda não está no ar:** a publicação é manual, e esta sessão não alcança o Cloudflare (pendência 1). A etapa 09 está em parte feita (`qa.md`). Da 10, o motor já está separado da marca, e há uma intro da PragmaSoft no laboratório, a pedido do usuário (`pragmasoft.md`). A versão 2 está à espera da avaliação dele.
 
 ## Etapas
 
@@ -16,7 +16,7 @@
 | 07 | Tipografia, ritmo e timeline final | **Aprovada:** compacta, 3,3 s, com o novo tempo do nome (2026-12-15) | `timeline.md`, `capturas/07-*`; código em `omega-site/frontend/src/intro/` |
 | 08 | Transição orgânica para a página inicial | **Feita e na `main`** a pedido do usuário; não publicada (2026-12-15) | `entrada.md`; código em `omega-site/frontend/src/intro/` |
 | 09 | Refinamento visual e testes | Em parte: testes automáticos no build real; faltam navegadores, celular de verdade e o site publicado | `qa.md` |
-| 10 | Finalização e possibilidade de reuso | Em parte: palco genérico separado da marca; intro PragmaSoft no laboratório a pedido do usuário (2026-12-18) | `pragmasoft.md`; código em `omega-site/frontend/src/intro/` (branch) |
+| 10 | Finalização e possibilidade de reuso | Em parte: palco genérico separado da marca; intro PragmaSoft (versão 2) no laboratório a pedido do usuário (2026-12-18) | `pragmasoft.md`; código em `omega-site/frontend/src/intro/` (branch) |
 
 ## Onde está cada coisa
 
@@ -39,13 +39,32 @@
 6. **Etapa 10** (finalização e reuso): o palco genérico já existe (`pragmasoft.md`, §2). Falta tirar da Omega a entrada no site e o laboratório, e escrever o resumo final.
 7. **Prévia em `nexus.omegadevelopment.com.br`:** dispensada. O usuário preferiu publicar direto no `omega-site`. O build da prévia (`npm run lab:previa`, `wrangler.previa.jsonc`, `c7b5b62`) ficou no `omega-site` e pode ser usado ou removido. Nada foi publicado no domínio da Sylvana.
 8. **Intro PragmaSoft** (`pragmasoft.md`, §8):
-   - a avaliação do usuário (vídeos enviados);
+   - a avaliação do usuário sobre a versão 2 (vídeos enviados);
    - o vetor oficial do logo;
-   - o código ou repositório do `pragmasoft.com.br`, para levar a intro ao site de verdade.
+   - o código do `pragmasoft.com.br` ou dos produtos onde ela vai rodar.
 
    Hoje ela só existe no laboratório do `omega-site`, no branch.
 
 ## Registro
+
+### 2026-12-18 · Intro PragmaSoft, versão 2
+
+- **Avaliação da versão 1:** "preciso que seja um pouco mais desenvolvida, com animação mais fluida. Nao foca especificamente na home do site pra pensar em como vai fazer, por 2 motivos: 1. talvez seja reutilizada em outros produtos da PragmaSoft 2. esta bem pouco fluida, preciso de mais efeitos, algo que traga um pouco mais de visibilidade. So o que gostei aí foi a formação do \"P\"".
+- **Feito (versão 2, 3,86 s):**
+  - fica a formação do "P", com as facetas virando em perspectiva e passando um pouco do lugar;
+  - abre e fecha com faixas nas cores da marca, varrendo a tela;
+  - giro, pulso, halo, letras uma a uma e reflexo;
+  - a câmera nunca para;
+  - não depende da página: só do tamanho da tela.
+
+  Tudo em `pragmasoft.md`, §4.
+- **Arquivos no `omega-site`:** commit `10fd7bd`, no branch. A `main` não mudou: continua em `479cb2a`.
+- **Validação:**
+  - `npm test`: 96 testes (20 da PragmaSoft);
+  - no navegador, em tempo real: 12 verificações;
+  - celular com o processador 4× mais lento: 60 q/s.
+- **Enviado ao usuário:** vídeos da versão 2, no celular e no desktop.
+- **Próximo passo:** a avaliação do usuário.
 
 ### 2026-12-18 · Etapa 10 (em parte) — palco genérico e intro PragmaSoft
 

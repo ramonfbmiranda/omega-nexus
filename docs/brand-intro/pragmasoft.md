@@ -1,13 +1,19 @@
 # Brand Intro PragmaSoft — no mesmo motor (laboratório)
 
-**Data:** 2026-12-18 · **Estado:** no laboratório do `omega-site` (`/intro-lab/pragmasoft`), à espera da avaliação do usuário. Não está em nenhum site.
+**Data:** 2026-12-18 · **Estado:** versão 2 no laboratório do `omega-site` (`/intro-lab/pragmasoft`), à espera da avaliação do usuário. Não está em nenhum site.
 
 ## 1. Pedido e decisões
 
 - **Pedido:** "a versão do SITE faz uma pra PragmaSoft também só que com uns 3/4 segundos".
 - **Referência:** o usuário mandou o endereço (`pragmasoft.com.br`). A sessão não alcança esse site, e ele recusou liberar o acesso. Em vez disso, mandou duas capturas de tela: a home no celular e um recorte do logo. Disse: "usa isso de referência, o resto é ctg".
-- **Etapa 10 do guia:** ela pedia só os pontos de extensão para a PragmaSoft, "sem construir sua animação antes de ter seus ativos e requisitos". O pedido do usuário passa na frente disso. Com ele, a animação foi feita com um vetor provisório, traçado da captura, e fica no laboratório até haver o vetor oficial e o site onde ela vai rodar.
-- **Duração:** 3,45 s (a da Omega tem 3,3 s). O pulo leva 0,45 s e o movimento reduzido, 0,9 s.
+- **Etapa 10 do guia:** ela pedia só os pontos de extensão para a PragmaSoft, "sem construir sua animação antes de ter seus ativos e requisitos". O pedido do usuário passa na frente disso. A animação foi feita com um vetor provisório, traçado da captura, e fica no laboratório até haver o vetor oficial e um lugar onde ela vai rodar.
+- **Versão 1** (3,45 s): o logo pousava no cabeçalho da home e o palco recolhia para dentro dele.
+- **Avaliação da versão 1:** "preciso que seja um pouco mais desenvolvida, com animação mais fluida. Nao foca especificamente na home do site pra pensar em como vai fazer, por 2 motivos: 1. talvez seja reutilizada em outros produtos da PragmaSoft 2. esta bem pouco fluida, preciso de mais efeitos, algo que traga um pouco mais de visibilidade. So o que gostei aí foi a formação do \"P\"".
+- **Versão 2** (3,86 s, esta):
+  - fica a formação do "P", agora com as facetas virando em perspectiva;
+  - o resto foi refeito: faixas na entrada e na saída, giro, pulso, halo, letras uma a uma, reflexo e a câmera sempre em movimento;
+  - não depende de nada da página: só do tamanho da tela;
+  - o pulo leva 0,5 s, e o movimento reduzido, 0,9 s.
 
 ## 2. O que é motor e o que é marca (etapa 10, em parte)
 
@@ -21,10 +27,10 @@ Cada marca entra com um objeto de cinco partes:
 
 | Parte | O que faz |
 |---|---|
-| `medir(raiz)` | mede os alvos na página (o logo do cabeçalho etc.); lança um erro se falta o alvo, e o palco trata como falha |
-| `planejar(config, medidas)` | monta o plano: tempos da versão (ou do pulo), escalas e pivôs; devolve também a duração |
+| `medir(raiz)` | mede o que a marca precisa; a PragmaSoft só usa o tamanho da tela, e a Omega mede o logo do cabeçalho e o olho do hero. Se falta um alvo, lança um erro, e o palco trata como falha. |
+| `planejar(config, medidas)` | monta o plano: tempos da versão (ou do pulo) e enquadramentos; devolve também a duração |
 | `quadro(plano, t, els)` | escreve os atributos do quadro t no SVG e devolve `{ estado, visivel, opacidade, semPular }` |
-| `observar()` | elementos da página que, mudando de tamanho, pedem nova medida |
+| `observar()` | elementos da página que, mudando de tamanho, pedem nova medida (a PragmaSoft não tem nenhum) |
 | `desenho({ r, id })` | o conteúdo do SVG; `r('nome')` guarda o elemento e `id('nome')` dá um id único |
 
 Opcional: `classe`, que troca as cores do botão "Pular" por variáveis CSS.
@@ -49,54 +55,60 @@ Levar isso para outra marca é o resto da etapa 10.
 |---|---|
 | **Símbolo** | o "P" dobrado, traçado em 5 facetas retas: haste de baixo, haste de cima, dobra (escura), arco (degradê) e fecho. As cores e as paradas do degradê foram medidas na captura. |
 | **Nome** | Manrope 700, convertido em caminhos. É a fonte que melhor encaixou nas letras da captura, entre as candidatas do Google Fonts (Inter 700 veio em segundo). "Pragma" em `#293036`, "Soft" em `#57A936`. |
-| **Medidas** | unidades = px da captura (1080 px de largura); o lockup tem 362,6 × 63,6. No celular, o logo tem 24 px de altura num cabeçalho de 55 px, cor `#F4F6F3`. |
+| **Medidas** | unidades = px da captura (1080 px de largura); o lockup tem 362,6 × 63,6. |
 | **Fresta entre facetas** | um traço da mesma cor (0,3 unidade) em volta de cada faceta fecha a linha clara que a suavização das bordas deixava entre elas. |
 | **Fidelidade** | perto do logo da captura, mas não idêntico: a captura tem 63 px de altura e compressão JPEG. **Trocar pelo vetor oficial quando houver.** |
 
-## 4. Coreografia
+## 4. Coreografia (versão 2)
 
-O fundo do palco é a cor do cabeçalho do site. O símbolo se monta como uma fita que se dobra em "P", e no fim o palco recolhe para dentro do cabeçalho.
+**Cores:**
+- **faixas:** as três da marca, tiradas do símbolo: escuro `#1E2A1F`, verde `#41A146` e verde-claro `#71B845`;
+- **palco:** claro, com um degradê radial do branco no centro a `#E8EEE5` nas bordas.
+
+As faixas são retas "/", a inclinação da dobra do P. Elas varrem a tela do canto de cima, à esquerda, ao de baixo, à direita.
 
 | Trilha | Tempo (s) | O que acontece |
 |---|---|---|
-| palco | 0 – 0,12 | só o fundo |
-| haste de baixo | 0,12 – 0,42 | sobe da ponta, com a frente perpendicular ao eixo da haste |
-| haste de cima | 0,32 – 0,58 | vira em volta da aresta que divide com a de baixo (dobra de papel, com sombra que some) |
-| dobra | 0,48 – 0,74 | vira para cima em volta da aresta de baixo |
-| arco | 0,62 – 1,06 | varre o bojo do P no sentido horário |
-| fecho | 0,96 – 1,22 | vira em volta da aresta que divide com o arco |
-| deriva | 0,12 – 1,15 | a câmera começa 8% mais perto e assenta no símbolo |
-| recuo | 1,15 – 1,8 | símbolo (E2) → lockup (E1), zoom em volta do ponto que fica parado |
-| nome | 1,32 – 1,95 | sai de trás do símbolo: anda 14 unidades e uma frente a 45° ("/", a inclinação da dobra) o revela |
-| pausa | 1,95 – 2,3 | o lockup parado |
-| pouso | 2,3 – 2,85 | E1 → E0, o logo do cabeçalho |
-| recolhe | 2,62 – 3,25 | a borda de baixo do palco sobe até a do cabeçalho; a direita vai na frente; o botão "Pular" sai |
-| some | 3,25 – 3,45 | o palco, já do tamanho do cabeçalho, some, e o menu aparece |
+| abertura | 0,04 – 0,74 | a tela começa escura; três frentes passam, a 0,07 s uma da outra, e deixam faixas escura, verde e verde-claro antes do palco |
+| haste | 0,42 – 0,72 | a haste de baixo sobe da ponta |
+| haste de cima | 0,6 – 0,95 | vira em perspectiva em volta da aresta que divide com a de baixo |
+| dobra | 0,74 – 1,1 | idem, em volta da aresta de baixo |
+| arco | 0,86 – 1,32 | varre o bojo do P no sentido horário |
+| fecho | 1,12 – 1,48 | vira em volta da aresta que divide com o arco |
+| giro | 0,42 – 1,5 | o símbolo vai de −14° e 88% do tamanho até o lugar, em volta do próprio centro |
+| pulso | 1,42 – 1,85 | o P fechado cresce 4% e volta; o halo verde acende atrás dele e fica fraco |
+| aproxima | 0,4 – 1,85 | a câmera começa 15% mais perto e recua |
+| recuo | 1,55 – 2,4 | símbolo → lockup, zoom em volta do ponto que fica parado na tela |
+| nome | 1,85 – 2,71 | as 10 letras sobem uma a uma (18 unidades, 0,5 s cada), aparecem e passam um pouco do lugar |
+| reflexo | 2,55 – 3,1 | uma faixa de luz inclinada atravessa o lockup |
+| deriva | 2,3 – 3,86 | a câmera avança 4%, devagar, até o fim |
+| saída | 3,1 – 3,86 | quatro frentes: faixas verde-claro, verde e escura, e atrás delas, a página |
+
+**As viradas:**
+- cada faceta gira de 90° (de lado) a 0° (no lugar), passa até ~−5° e volta;
+- em perspectiva, com distância focal de 70 unidades: o lado solto vem na direção de quem olha e cresce;
+- de lado, a faceta escurece; perto de 25°, pega um brilho de luz.
 
 **Enquadramentos:**
-- **E2:** o símbolo no centro, com lado = mín(50% da largura, 36% da altura);
-- **E1:** o lockup no centro, com mín(82% da largura, 640 px) de largura e no máximo 20% da altura;
-- **E0:** o logo do cabeçalho, medido na página.
+- **símbolo:** no centro, com lado = mín(50% da largura, 40% da altura);
+- **lockup:** no centro, com mín(78% da largura, 620 px) de largura e no máximo 20% da altura.
 
-**Pular:** o logo já no cabeçalho, e o palco recolhe e some em 0,45 s.
+**A câmera nunca para:** os três movimentos (aproxima, recuo e deriva) se sobrepõem. Nos vídeos, o único quadro igual ao anterior é o último.
 
-**Movimento reduzido:** o lockup parado em E1 por 0,6 s; depois o palco some em 0,3 s.
+**Pular:** o lockup inteiro e a saída em 0,5 s. O botão "Pular" some quando a saída começa.
+
+**Movimento reduzido:** o lockup parado no palco claro por 0,6 s; depois o palco some em 0,3 s.
 
 ## 5. A página de baixo
 
-Não há site da PragmaSoft nesta sessão. O laboratório usa uma **página de referência**, montada da captura do celular:
-- cabeçalho com o logo e o menu;
-- hero com os textos e os botões da captura;
-- os números e o começo de "Somos PragmaSoft".
+A intro não mede nada da página: a saída revela o que estiver por baixo, seja o site ou outro produto.
 
-O que não é do site real:
+No laboratório, a página de baixo é uma **referência** montada da captura do celular, para mostrar a saída: cabeçalho, hero, números e o começo de "Somos PragmaSoft". O que não é do site real:
 - a foto do hero virou um degradê verde;
 - as fontes dos textos são as que o `omega-site` já tem (Plus Jakarta Sans e Inter);
 - o layout largo (desktop) é um palpite.
 
-A intro não depende dessa página. Ela mede dois alvos marcados com atributos:
-- o logo do cabeçalho (`data-logo-pragmasoft`), que precisa ser o lockup inteiro, na proporção do vetor;
-- o cabeçalho (`data-cabecalho-pragmasoft`).
+**Numa integração:** a capa no HTML, que cobre a página antes do primeiro quadro, seria o escuro `#1E2A1F`, a cor do primeiro quadro da intro.
 
 ## 6. Como ver
 
@@ -106,38 +118,34 @@ No `omega-site/frontend`, branch `claude/charming-turing-ex4qfg`:
 
 O painel tem:
 - tocar e pausar, quadro a quadro, pular e a barra de tempo;
-- os quadros-chave Q0–Q9;
+- os quadros-chave Q0–Q8;
 - versão padrão ou reduzida, velocidade e laço.
 
 **Parâmetros:** `?versao=padrao|reduzida`, `&t=1.2`, `&velocidade=0.25`, `&laco=1`, `&auto=0`, `&painel=0`.
 
-## 7. Validação (2026-12-18)
+## 7. Validação (versão 2, 2026-12-18)
 
 | Verificação | Resultado |
 |---|---|
-| `npm test` | 90 testes passam, 14 deles novos da PragmaSoft. Cobrem: tempos; câmera nos três enquadramentos e sem saltos a 600 q/s; montagem sem nada antes da hora; o arco inteiro na varredura; o nome escondido no começo, inteiro no fim e nunca sobre o símbolo; saída até a borda do cabeçalho; pulo; movimento reduzido; recorte e virada. |
-| Tempo real no navegador (Chromium, desktop 1440×900 e celular 412×915) | toca inteira em 3,42–3,44 s, a 60 q/s, com pior quadro de 19 ms. No fim, o palco some e a rolagem volta. O botão "Pular" e o Esc encerram. Movimento reduzido: 0,9 s. Sem erros no console. |
-| Vídeos quadro a quadro (60 q/s) | sem salto entre quadros: a maior diferença é a borda do palco subindo. Entre o último quadro com palco e a página, no cabeçalho, a diferença máxima é de 4 em 255. |
-| Omega depois da separação | `lab:testar`: tudo certo. `intro:testar` no build real (`wrangler dev`): 120 verificações, tudo certo. Com a intro, o JS principal da Omega passou de 129,4 para 129,7 KB comprimido (+0,27 KB, do palco genérico). |
+| `npm test` | 96 testes passam, 20 deles da PragmaSoft. Cobrem: tempos e frentes; câmera em três telas (começo, lockup no centro, fim), sem saltos a 600 q/s e com o símbolo sempre dentro da tela antes da saída; formação sem nada antes da hora e completa no fim; as viradas passam do lugar e voltam; a perspectiva com a aresta parada; o arco inteiro na varredura; letras em ordem; reflexo só na trilha; faixas que nunca se cruzam; pulo; movimento reduzido; primeiro e último quadro. |
+| Tempo real no navegador (Chromium, desktop 1440×900 e celular 412×915) | toca inteira em 3,80–3,84 s, a 59–60 q/s, com pior quadro de 20 ms. No fim, o palco some e a rolagem volta. O botão "Pular" e o Esc encerram. Movimento reduzido: 0,9 s. Sem erros no console. |
+| Celular com o processador 4× mais lento | 60 q/s, pior quadro de 24 ms, nenhum acima de 25 ms. Escrever um quadro custa 0,2 ms na mediana e 2,2 ms no p95. |
+| Vídeos quadro a quadro (60 q/s, desktop e celular) | nenhum quadro parado antes do fim. As maiores diferenças entre quadros são as faixas passando. |
+| Omega | esta versão só mexeu em arquivos da PragmaSoft. A separação do palco foi testada na versão 1: `lab:testar` e `intro:testar` (120 verificações), tudo certo. |
 | Build do site | não tem nada da PragmaSoft: nem a rota, nem a marca, nem o CSS. |
 
-## 8. O que falta para ir a um site
+## 8. O que falta para ir a um site ou produto
 
-1. **A avaliação do usuário** (vídeos de celular e desktop enviados em 2026-12-18).
-2. **O vetor oficial** do logo (SVG). Ele substitui `pragmasoft/marca.js`. A coreografia usa as facetas pelo nome: com outro desenho das facetas, as dobras precisam de revisão.
-3. **Onde vai rodar:** o código ou o repositório do `pragmasoft.com.br`, para:
-   - marcar o logo e o cabeçalho;
-   - levar a entrada uma vez por sessão;
-   - pôr a capa no HTML, com a cor do cabeçalho.
-
-   A entrada da Omega é o modelo (`entrada.md`), mas ainda está presa à Omega (§2).
-4. **Conferir no site real:** a altura do cabeçalho no desktop e o que mais ele tem (menu, botões). O palco recolhe até a borda de baixo do cabeçalho medido e some por cima do que estiver nele.
+1. **A avaliação do usuário** sobre a versão 2 (vídeos de celular e desktop enviados em 2026-12-18).
+2. **O vetor oficial** do logo (SVG). Ele substitui `pragmasoft/marca.js`. A coreografia usa as facetas pelo nome: com outro desenho das facetas, as viradas precisam de revisão.
+3. **Onde vai rodar:** o código do `pragmasoft.com.br` ou dos produtos, para levar a entrada (uma vez por sessão, a capa no HTML, o pulo). A entrada da Omega é o modelo (`entrada.md`), mas ainda está presa à Omega (§2).
 
 ## Rollback
 
-- **No `omega-site`:** dois commits no branch, fora da `main`:
+- **No `omega-site`:** três commits no branch, fora da `main`:
   - `92c3a26`: o palco genérico (a Omega igual);
-  - `cb22dc4`: a PragmaSoft no laboratório.
+  - `cb22dc4`: a PragmaSoft versão 1;
+  - `10fd7bd`: a PragmaSoft versão 2.
 
-  Para tirar só a PragmaSoft, `git revert cb22dc4`. Para voltar também a separação, `git revert 92c3a26`.
+  Para voltar à versão 1, `git revert 10fd7bd`. Para tirar a PragmaSoft, reverter também `cb22dc4`. Para voltar a separação, reverter também `92c3a26`.
 - **Neste repositório:** apagar este arquivo e as linhas de 2026-12-18 em `progress.md` e em `architecture.md`.
